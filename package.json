@@ -1,6 +1,6 @@
 {
   "name": "quotachime",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history.",
   "license": "MIT",
   "repository": {
@@ -45,15 +45,29 @@
     "test",
     "*.cmd",
     "README.zh-CN.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "agent",
+    "assets",
+    "skills",
+    "plugin.json",
+    "mcp.json",
+    "PRIVACY.md",
+    ".agents/plugins/marketplace.json",
+    ".claude-plugin",
+    ".codex-plugin",
+    "plugins",
+    "PLUGIN.md"
   ],
   "scripts": {
     "test:types": "tsc --strict --noEmit --target es2022 --module NodeNext scripts/api-example.mts",
     "test:browser": "node scripts/check-ui.cjs",
     "test": "node --test",
-    "build": "node scripts/build.js",
+    "build": "node scripts/build.js && node scripts/sync-plugin.mjs",
     "demo": "node cli.js --demo",
-    "start": "node cli.js watch --open"
+    "start": "node cli.js watch --open",
+    "plugin:sync": "node scripts/sync-plugin.mjs",
+    "plugin:check": "node scripts/sync-plugin.mjs --check",
+    "mcp": "node agent/server.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",

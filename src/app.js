@@ -43,6 +43,7 @@ function statusName(status) {
     stale: tr('Stale', '读数过期'),
   }[status];
 }
+let inspectAt = null;
 function chart(w) {
   const series = data.history[w.id].filter((p) => p.reset === w.reset);
   if (series.length < 2)
@@ -56,7 +57,14 @@ function chart(w) {
         (50 - v.used * 0.47).toFixed(1),
     )
     .join(' ');
-  return `<svg class="spark" viewBox="0 0 260 54" preserveAspectRatio="none" aria-label="Usage in this window"><path stroke="#304050" d="M0 26H260 M0 51H260" stroke-dasharray="3 4"/><polygon points="0,53 ${line} 260,53" fill="var(--tone)" opacity=".09"/><polyline points="${line}" fill="none" stroke="var(--tone)" stroke-width="2.4"/></svg>`;
+  const selected =
+    $('focus').value === w.id && inspectAt != null
+      ? series.find((p) => p.at === inspectAt)
+      : series.at(-1);
+  const cx = selected ? ((selected.at - first) / Math.max(1, series.at(-1).at - first)) * 260 : 0;
+  const cy = selected ? 50 - selected.used * 0.47 : 0;
+  return `<svg class="spark" viewBox="-4 -4 268 62" preserveAspectRatio="none" aria-label="Usage in this window"><path stroke="#304050" d="M0 6H260M0 26H260 M0 51H260" stroke-dasharray="3 4"/><polygon points="0,53 ${line} 260,53" fill="var(--tone)" opacity=".11"/><polyline points="${line}" fill="none" stroke="var(--tone)" stroke-width="2.4"/>
+  ${selected ? `<line x1="${cx}" y1="0" x2="${cx}" y2="54" stroke="var(--tone)" stroke-dasharray="2 3" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--tone)" stroke="var(--card)" stroke-width="1.3"/>` : ''}</svg>`;
 }
 function renderCard(provider) {
   const all = Object.values(data.windows)
@@ -72,7 +80,7 @@ function renderCard(provider) {
     const remaining = 100 - main.used;
     const past = status === 'elapsed';
     detail = `<div class="stats"><div class="dial"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="#253342" stroke-width="10"/><circle cx="75" cy="75" r="66" fill="none" stroke="var(--tone)" stroke-width="10" pathLength="100" stroke-dasharray="${past ? 0 : remaining} 100" stroke-linecap="round"/></svg>
-     <div><strong>${past ? '—' : percent(remaining)}</strong><small>${tr('5h remaining', '5 小时剩余')}</small></div></div>
+     <div><strong>${past ? '—' : percent(remaining)}</strong><small>${tr('5h quota left', '5 小时剩余')}</small></div></div>
      <div class="right"><div class="cap">${tr('Reset in', '距离重置')}</div><div class="clock">${countdown(main.reset)}</div>
      <div class="sub">${past ? statusName(status) : main.reset ? timeLabel(main.reset) : tr('Unknown reset', '未知重置时间')}</div>${chart(main)}</div></div>`;
   } else {
@@ -333,7 +341,18 @@ $('snooze').onclick = () =>
 $('predict').onchange = () => {
   $('lead').disabled = !$('predict').checked;
 };
-$('focus').onchange = () => drawProjection();
+$('focus').onchange = () => {
+  inspectAt = null;
+  draw();
+};
+$('historyPos').oninput = () => {
+  inspectAt = data.history[$('focus').value]?.[+$('historyPos').value]?.at ?? null;
+  draw();
+};
+$('latestReading').onclick = () => {
+  inspectAt = null;
+  draw();
+};
 $('exportHistory').onclick = async () => {
   try {
     const response = live
@@ -382,6 +401,20 @@ function drawProjection() {
   const panel = $('projection');
   panel.replaceChildren();
   const w = data.windows[focus.value];
+  const points = data.history[focus.value] ?? [];
+  $('sampleTrack').hidden = points.length < 2;
+  if (points.length) {
+    const ix = inspectAt === null ? -1 : points.findIndex((p) => p.at === inspectAt);
+    if (ix < 0) inspectAt = null;
+    const index = ix < 0 ? points.length - 1 : ix,
+      pt = points[index];
+    $('historyPos').max = points.length - 1;
+    $('historyPos').value = index;
+    $('historyValue').textContent =
+      timeLabel(pt.at) + ' · ' + percent(pt.used) + tr(' used', ' 已用');
+    $('historyPos').setAttribute('aria-valuetext', $('historyValue').textContent);
+    $('latestReading').disabled = inspectAt === null;
+  }
   focus.hidden = !list.length;
   const f = failed ? { reason: 'stale' } : forecast(data, w);
   const reasons = {

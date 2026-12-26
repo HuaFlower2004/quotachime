@@ -1,0 +1,14 @@
+[
+  [
+    "quota_example",
+    {},
+    "sample",
+    true
+  ],
+  [
+    "quota_status",
+    {},
+    "recovered",
+    false
+  ]
+]

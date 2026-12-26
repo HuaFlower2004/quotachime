@@ -4,7 +4,40 @@
 
 **[中文演示](https://huaflower2004.github.io/quotachime/?lang=zh)** · [下载](https://github.com/HuaFlower2004/quotachime/releases/latest) · [English](README.md) · [静态演示](docs/index.html?lang=zh) · [Codex 示例](examples/codex-response.json) · [Claude 示例](examples/claude-status.json)
 
+**[安装 Codex](https://huaflower2004.github.io/quotachime/?lang=zh&install=codex)** · **[安装 Claude Code](https://huaflower2004.github.io/quotachime/?lang=zh&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/quotachime/releases/download/v0.3.0/quotachime-plugin-0.3.0.zip) · [隐私](PRIVACY.md)
+
 ![QuotaChime 虚构样例](docs/tour.gif)
+
+### 添加到编程助手
+
+每个仓库单独提供一个自建市场。需要支持插件命令的客户端、Git 和 Node.js 20+。安装前请核对来源。**仅运行所用客户端对应的两条命令。** 安装会让客户端按需启动本机只读 MCP 服务，无需额外运行 npm install。
+
+#### Codex CLI
+
+```sh
+codex plugin marketplace add https://github.com/HuaFlower2004/quotachime.git
+codex plugin add quotachime@odk-quotachime
+```
+
+#### Claude Code
+
+```sh
+claude plugin marketplace add https://github.com/HuaFlower2004/quotachime.git
+claude plugin install quotachime@odk-quotachime
+```
+
+打开新会话试试以下请求。
+
+```text
+Codex   $quotachime:quota-status 检查我的 Codex 和 Claude Code 剩余额度与重置时间。
+Claude  /quotachime:quota-status 检查我的 Codex 和 Claude Code 剩余额度与重置时间。
+```
+
+查看本地已保存的用量或演示两个时间窗口。插件不会自动启动后台轮询，真实通知需要运行本机监控。 可用工具为 `quota_example` · `quota_status`。
+
+[安装、离线使用与卸载说明](PLUGIN.md) · [界面与插件更新](CHANGELOG.md)
+
+按 `Ctrl+K` 或 `⌘K` 搜索操作。新增历史采样滑杆，能回看额度读数并返回最新采样。 可切换深浅主题。已安装的助手可能将工具参数与结果传给自身服务，请先移除敏感数据。
 
 ## 这次会话还能用多久
 

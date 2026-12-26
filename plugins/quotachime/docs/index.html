@@ -1,0 +1,2776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <!-- local-server -->
+    <title>QuotaChime · usage windows</title>
+    <style>
+      * {
+  box-sizing: border-box;
+}
+#projection,
+#diagnose {
+  padding: 0 24px 14px;
+  color: var(--dim);
+  font-size: 14px;
+}
+#diagnose {
+  font-size: 12px;
+}
+#storage {
+  color: #ffbd80;
+  margin-bottom: 14px;
+}
+.pace .title,
+.pace .actions {
+  flex-wrap: wrap;
+}
+.pace .metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 15px 0;
+}
+.pace .metrics strong {
+  display: block;
+  font-size: 19px;
+  color: var(--pale);
+  margin-top: 5px;
+}
+.pace .risk {
+  color: #ffbf90;
+}
+#lead {
+  width: 80px;
+  margin-left: auto;
+}
+.pace select,
+.pace button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+@media (max-width: 660px) {
+  .pace .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pace .metrics strong {
+    font-size: 15px;
+  }
+  .pace .actions {
+    gap: 6px;
+  }
+  #projection,
+  #diagnose {
+    padding: 0 14px 12px;
+  }
+}
+:root {
+  color-scheme: dark;
+  --bg: #0b1017;
+  --card: #121a24;
+  --border: #25313f;
+  --dim: #97a7b9;
+  --pale: #e6edf5;
+  --mono: Consolas, Menlo, monospace;
+  --accent: #87e4d4;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--pale);
+  font:
+    15px/1.55 'Segoe UI',
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+nav,
+main {
+  width: min(1110px, 93%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--border);
+}
+nav,
+.logo,
+.title,
+.headline,
+.actions,
+button,
+.box,
+#hours,
+.provider,
+.weekly,
+.event,
+.stats,
+.timing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  height: 76px;
+}
+.spacer {
+  flex: 1;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 680;
+  letter-spacing: -0.8px;
+}
+.logo svg,
+button svg {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 33px;
+  height: 33px;
+  color: var(--accent);
+}
+button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+}
+.tag {
+  font-weight: 600;
+  font-size: 12px;
+  margin-left: 7px;
+  color: #e8bd81;
+  border: 1px solid #5e472e;
+  padding: 3px 9px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.tag.online {
+  color: var(--accent);
+  border-color: #28514b;
+}
+button,
+input,
+select {
+  background: #17202d;
+  border: 1px solid #2d3b4b;
+  border-radius: 9px;
+  color: var(--pale);
+  font:
+    600 14px 'Segoe UI',
+    system-ui,
+    sans-serif;
+  padding: 10px 16px;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 7px;
+}
+button:hover {
+  background: #233043;
+}
+:focus-visible {
+  outline: 3px solid #8dedd8;
+  outline-offset: 2px;
+}
+#connect,
+#lang,
+#test {
+  border: none;
+  background: transparent;
+  color: #bdcbda;
+  padding: 8px;
+}
+#connect:hover,
+#lang:hover,
+#test:hover {
+  color: var(--accent);
+}
+.primary {
+  background: #9fe9d9;
+  color: #093d36;
+  border-color: #a3f1e4;
+}
+.primary:hover {
+  background: #c1f6ea;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.headline,
+.title,
+.weekly,
+.timing {
+  justify-content: space-between;
+}
+.headline {
+  margin: 32px 0 23px;
+}
+h1 {
+  font-size: 33px;
+  letter-spacing: -1.2px;
+  font-weight: 650;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.3px;
+  font-weight: 630;
+}
+h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+p,
+#foot {
+  color: var(--dim);
+  font-size: 14px;
+}
+#providers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+section,
+article {
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--card);
+  min-width: 0;
+  overflow: hidden;
+}
+article {
+  padding: 24px 26px;
+  --tone: #72e3c8;
+  --shade: #1c413e;
+}
+article.claude {
+  --tone: #ffb17c;
+  --shade: #493329;
+}
+.provider h2 {
+  font-size: 21px;
+}
+.badge {
+  background: var(--shade);
+  color: var(--tone);
+  font: bold 17px var(--mono);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.status {
+  font-size: 12px;
+  color: var(--dim);
+  margin-left: auto;
+}
+.status.live {
+  color: var(--tone);
+}
+.status.stale,
+.status.elapsed,
+#problem {
+  color: #ffbe7f;
+}
+.stats {
+  gap: 24px;
+  margin: 23px 0;
+}
+.dial {
+  width: 40%;
+  max-width: 190px;
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.dial svg {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.dial strong {
+  font-size: clamp(28px, 3vw, 43px);
+  letter-spacing: -2px;
+  display: block;
+  text-align: center;
+  line-height: 1.18;
+}
+.dial small {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+  text-align: center;
+  margin-top: 5px;
+}
+.right {
+  min-width: 0;
+  flex: 1;
+}
+.cap,
+.sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dim);
+}
+.clock {
+  font: 600 clamp(25px, 2.4vw, 33px) var(--mono);
+  letter-spacing: -1px;
+  margin: 7px 0 5px;
+}
+.sub {
+  font-size: 12px;
+}
+.spark {
+  display: block;
+  width: 100%;
+  height: 51px;
+  margin-top: 18px;
+}
+.bar {
+  height: 7px;
+  border-radius: 20px;
+  background: #283443;
+  overflow: hidden;
+  margin: 11px 0;
+}
+.bar i {
+  height: 100%;
+  display: block;
+  background: var(--tone);
+  border-radius: 20px;
+}
+.week {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.weekly {
+  font-size: 14px;
+  font-weight: 600;
+}
+.weekly b {
+  font: 600 15px var(--mono);
+  color: var(--tone);
+}
+.timing {
+  font-size: 12px;
+  color: var(--dim);
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nodata {
+  min-height: 121px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 9px;
+  color: var(--dim);
+  padding: 12px 0 18px;
+}
+.nodata button {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+section {
+  margin-top: 20px;
+}
+.title {
+  padding: 12px 25px;
+  min-height: 58px;
+}
+.event {
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  padding: 15px 25px;
+  gap: 16px;
+}
+.event time {
+  color: var(--dim);
+  font: 13px var(--mono);
+  flex-shrink: 0;
+}
+.event i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.event i.claude {
+  background: #ffb17c;
+}
+.event small {
+  margin-left: auto;
+  color: var(--dim);
+}
+#events {
+  max-height: 235px;
+  overflow: auto;
+}
+#notice {
+  background: #192d30;
+  border: 1px solid #345d60;
+  padding: 13px 20px;
+  margin: 0 0 14px;
+  border-radius: 11px;
+  color: #b5eae4;
+}
+#foot {
+  padding: 17px 0 28px;
+  font-size: 12px;
+}
+dialog {
+  width: min(92%, 520px);
+  border: 1px solid #415162;
+  color: var(--pale);
+  background: #141e2b;
+  padding: 26px;
+  border-radius: 16px;
+}
+dialog::backdrop {
+  background: #030610ba;
+}
+dialog form {
+  float: right;
+}
+form button {
+  padding: 4px 10px;
+  font-size: 17px;
+}
+dialog p {
+  margin: 13px 0;
+  color: #adbbcc;
+}
+pre {
+  font: 15px var(--mono);
+  padding: 15px;
+  background: #0c121a;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #9ee7d7;
+}
+#save {
+  margin-top: 15px;
+  width: 100%;
+}
+label {
+  display: block;
+  margin: 19px 0 8px;
+  font-size: 14px;
+}
+input[type='text'] {
+  width: 100%;
+}
+input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 930px) {
+  article {
+    padding: 20px;
+  }
+  .stats {
+    gap: 15px;
+  }
+  .headline {
+    flex-wrap: wrap;
+  }
+  .timing {
+    font-size: 11px;
+  }
+  nav {
+    gap: 5px;
+  }
+}
+@media (max-width: 780px) {
+  #providers {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .stats {
+    gap: 26px;
+  }
+  .dial {
+    max-width: 175px;
+  }
+  .clock {
+    font-size: 29px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .headline {
+    margin: 22px 0 17px;
+  }
+  .event {
+    padding: 13px 17px;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .title {
+    padding: 9px 16px;
+  }
+  #connect {
+    display: none;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .logo {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .logo svg {
+    width: 25px;
+  }
+  nav {
+    height: 64px;
+  }
+  .tag {
+    margin-left: 2px;
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+}
+@media (max-width: 540px) {
+  #settings span {
+    display: none;
+  }
+  #settings {
+    padding: 8px;
+  }
+  button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .dial strong {
+    font-size: 29px;
+  }
+  .clock {
+    font-size: 24px;
+  }
+  .stats {
+    gap: 16px;
+  }
+  article {
+    padding: 17px;
+  }
+  p {
+    font-size: 13px;
+  }
+  .sub {
+    font-size: 11px;
+  }
+  .event {
+    font-size: 13px;
+  }
+  .event small {
+    margin-left: 0;
+  }
+  .tag {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #lang {
+    padding: 5px;
+  }
+}
+
+    </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22768%22%20height%3D%22768%22%20viewBox%3D%220%200%2080%2080%22%3E%0A%20%20%20%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2278%22%20height%3D%2278%22%20rx%3D%2219%22%20fill%3D%22%230D3734%22%2F%3E%0A%20%20%20%3Cg%20transform%3D%22translate(14%2014)%22%20color%3D%22%2386E9D0%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M47%2032a22%2022%200%201%201-6-18M25%2014v14l10%206%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2211%22%20r%3D%224%22%20fill%3D%22currentColor%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><meta name="theme-color" content="#058571"><style>/* Workspace navigation and local plugin onboarding, shared by the two color schemes. */
+.odk-ui {
+  font-family:
+    Inter,
+    'Segoe UI Variable Text',
+    'Segoe UI',
+    -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+.odk-ui[data-theme='night'] {
+  color-scheme: dark;
+  --surface: #171c26;
+  --muted-ui: #a8b2c5;
+  --fg-ui: #eef1fa;
+  --line-ui: #333d4d;
+  --soft-ui: #212937;
+  --editor-ui: #10151e;
+  --tint-ui: #262c37;
+  --hover-ui: #30394a;
+}
+.odk-ui[data-theme='day'] {
+  color-scheme: light;
+  --surface: #fff;
+  --muted-ui: #586477;
+  --fg-ui: #1f2636;
+  --line-ui: #d9dfea;
+  --soft-ui: #f2f5fb;
+  --editor-ui: #f7f9fd;
+  --tint-ui: #eff3fc;
+  --hover-ui: #e8edf6;
+}
+.odk-ui [hidden] {
+  display: none !important;
+}
+.odk-ui :focus-visible {
+  outline: 3px solid var(--focus-ui);
+  outline-offset: 3px;
+}
+.odk-ui button,
+.odk-ui a,
+.odk-ui select {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    box-shadow 0.16s,
+    border-color 0.16s,
+    transform 0.16s;
+}
+.odk-ui button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.odk-ui button:disabled {
+  cursor: not-allowed;
+}
+.odk-ui .odk-icon {
+  display: inline-block !important;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  vertical-align: middle;
+}
+.odk-ui > header {
+  position: relative;
+  z-index: 1;
+}
+.odk-ui > header > :is(nav, .brand) {
+  max-width: 100%;
+}
+.odk-ui header :is(.brand, .logo) {
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 22px;
+  font-weight: 710;
+  letter-spacing: -0.85px;
+  line-height: 1.2;
+}
+.odk-ui header :is(.brand, .logo):has(img) {
+  display: flex;
+  align-items: center;
+}
+.odk-ui button,
+.odk-ui input:not([type='range']),
+.odk-ui select {
+  font-family: inherit;
+}
+.odk-ui :is(button, select) {
+  line-height: 1.4;
+}
+.odk-ui h1,
+.odk-ui h2,
+.odk-ui h3 {
+  line-height: 1.28;
+}
+.odk-ui:lang(zh) :is(h1, h2, h3) {
+  letter-spacing: 0;
+}
+#odk-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  flex-shrink: 0;
+}
+#odk-controls button {
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  min-width: 35px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+#odk-controls svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transform: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+#odk-controls kbd {
+  font: 12px/1.4 var(--mono, monospace);
+  padding: 2px 5px;
+  border: 1px solid color-mix(in srgb, currentColor 21%, transparent);
+  border-radius: 5px;
+  white-space: nowrap;
+}
+#odk-controls #odk-install {
+  font-weight: 630;
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+  padding: 7px 13px;
+}
+#odk-controls button:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+#odk-controls #odk-find {
+  opacity: 0.9;
+}
+#odk-controls #odk-theme {
+  padding: 7px;
+}
+#odk-controls #odk-install svg {
+  width: 18px;
+  height: 18px;
+}
+.odk-ui dialog.odk-dialog {
+  --ink: var(--fg-ui);
+  --gray: var(--muted-ui);
+  margin: auto;
+  box-sizing: border-box;
+  color: var(--fg-ui);
+  background: var(--surface);
+  border: 1px solid var(--line-ui);
+  box-shadow: 0 35px 100px #0004;
+  border-radius: 20px;
+  width: min(570px, 94vw);
+  padding: 24px 26px;
+  max-height: 92dvh;
+  overflow: auto;
+  text-align: left;
+  font:
+    15px/1.56 'Segoe UI',
+    system-ui,
+    sans-serif;
+  scrollbar-width: thin;
+}
+.odk-dialog::backdrop {
+  background: rgba(8, 15, 31, 0.56);
+  backdrop-filter: blur(5px);
+}
+.odk-dialog :is(.odk-title, .odk-name, .odk-links, .odk-hosts, .odk-code) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.odk-dialog .odk-title {
+  justify-content: space-between;
+  margin: 0 0 14px;
+}
+.odk-dialog h2 {
+  font-size: 22px;
+  font-weight: 680;
+  margin: 0;
+  letter-spacing: -0.5px;
+  color: var(--fg-ui);
+}
+.odk-dialog .odk-name {
+  margin: 0 0 10px;
+}
+.odk-dialog .odk-name img {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+}
+.odk-dialog .odk-name span {
+  color: var(--muted-ui);
+  font: 13px var(--mono, monospace);
+}
+.odk-dialog button {
+  cursor: pointer;
+  padding: 8px 12px;
+  background: transparent;
+  border-radius: 8px;
+  border: 1px solid var(--line-ui);
+  color: inherit;
+  font:
+    600 13px/1.4 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+.odk-dialog button:hover,
+.odk-dialog .odk-list .odk-selected {
+  background: var(--hover-ui);
+}
+.odk-dialog .odk-close {
+  font-size: 20px;
+  line-height: 1;
+  padding: 6px 9px;
+  background: var(--soft-ui);
+  border: none;
+}
+.odk-dialog .odk-hosts {
+  padding: 4px;
+  gap: 4px;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: var(--soft-ui);
+}
+.odk-dialog .odk-hosts button {
+  flex: 1;
+  border: none;
+  color: var(--muted-ui);
+  padding: 8px;
+}
+.odk-dialog .odk-hosts button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--focus-ui);
+  box-shadow: 0 1px 5px #0002;
+}
+.odk-dialog .odk-command {
+  margin: 15px 0;
+}
+.odk-dialog .odk-command b {
+  font:
+    600 13px/1.5 'Segoe UI',
+    system-ui,
+    sans-serif;
+  white-space: pre-wrap;
+  color: var(--fg-ui);
+}
+.odk-dialog .odk-code {
+  background: var(--editor-ui);
+  border: 1px solid var(--line-ui);
+  color: var(--fg-ui);
+  border-radius: 11px;
+  flex-wrap: nowrap;
+  padding: 9px 10px 9px 14px;
+  margin-top: 6px;
+}
+.odk-dialog .odk-code code {
+  color: inherit;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  font-size: 13px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  background: none;
+}
+.odk-dialog .odk-code button {
+  color: var(--focus-ui);
+  font-size: 12px;
+  padding: 6px 10px;
+  flex-shrink: 0;
+  min-width: 56px;
+}
+.odk-dialog p,
+.odk-dialog summary {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-ui);
+  margin: 10px 0;
+}
+.odk-dialog .odk-note {
+  font-size: 12px;
+  border-top: 1px solid var(--line-ui);
+  padding-top: 13px;
+}
+.odk-dialog summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.odk-dialog .odk-links {
+  gap: 15px 18px;
+}
+.odk-dialog .odk-links a {
+  color: var(--focus-ui);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.odk-dialog .odk-links a:hover {
+  text-decoration: underline;
+}
+#odk-search {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line-ui);
+  background: var(--editor-ui);
+  color: var(--fg-ui);
+  font:
+    16px 'Segoe UI',
+    system-ui,
+    sans-serif;
+  padding: 12px 15px;
+  border-radius: 11px;
+}
+.odk-list {
+  margin-top: 14px;
+  display: grid;
+  gap: 3px;
+}
+.odk-list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: normal;
+  text-align: left;
+  padding: 10px 14px;
+}
+.odk-list button span {
+  color: var(--muted-ui);
+}
+@media (max-width: 1050px) {
+  #odk-controls kbd {
+    display: none;
+  }
+  .odk-ui > header nav {
+    gap: 7px;
+  }
+}
+@media (max-width: 860px) {
+  #odk-controls #odk-install span {
+    display: none;
+  }
+  #odk-controls button,
+  #odk-controls #odk-install {
+    padding: 6px;
+    min-width: 32px;
+    height: 34px;
+  }
+  #odk-controls {
+    gap: 3px;
+  }
+  .odk-ui .odk-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .odk-ui header :is(.brand, .logo) {
+    font-size: 20px;
+    gap: 7px;
+  }
+}
+@media (max-width: 700px) {
+  .odk-ui > header:not(:has(nav)),
+  .odk-ui > header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    height: auto !important;
+    min-height: 60px;
+    gap: 7px;
+    padding-block: 10px;
+  }
+  .odk-ui > header .spacer {
+    display: none;
+  }
+  .odk-ui header :is(.brand, .logo):has(img) {
+    order: -4;
+    flex: 1 1 auto;
+    flex-basis: auto;
+    gap: 7px;
+    font-size: 19px;
+    width: auto;
+  }
+  #odk-controls {
+    order: -3;
+    margin-left: auto;
+  }
+  .odk-ui #lang {
+    order: -2;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .odk-ui header nav:has(> button) #lang::after {
+    content: none;
+  }
+  .odk-ui dialog.odk-dialog {
+    padding: 18px 15px;
+  }
+  .odk-dialog .odk-code {
+    padding: 8px 8px 8px 10px;
+    gap: 6px;
+  }
+  .odk-dialog .odk-code code {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .odk-ui header :is(.brand, .logo):has(img) {
+    font-size: 16px;
+    gap: 5px;
+    letter-spacing: -0.6px;
+  }
+  .odk-ui .odk-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+  #odk-controls button,
+  #odk-controls #odk-install {
+    min-width: 26px;
+    padding: 4px;
+  }
+  #odk-controls {
+    gap: 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .odk-ui *:not(svg *) {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation-duration: 0s !important;
+  }
+}
+
+.odk-ui.odk-repaint * {
+  transition: none !important;
+}
+
+/* Dark graphite monitoring board with instrument dials. */
+body.odk-ui {
+  --bg: #0d1119;
+  --card: #151c26;
+  --border: #293342;
+  --accent: #72ebd1;
+  --focus-ui: #8af2de;
+  --pale: #edf5ff;
+  --dim: #aab8ca;
+  --mono: 'Cascadia Mono', Consolas, Menlo, monospace;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 76% 50% at 19% -12%, #1d353a66, transparent), var(--bg);
+}
+.odk-ui[data-theme='day'] {
+  --bg: #f3f7f8;
+  --card: #fff;
+  --border: #d4e1e4;
+  --pale: #16303a;
+  --dim: #506371;
+  --accent: #076959;
+  --focus-ui: #006c5a;
+  background: var(--bg);
+}
+.odk-ui :is(nav, main) {
+  width: min(1180px, 93%);
+}
+.odk-ui header {
+  background: color-mix(in srgb, var(--bg) 93%, var(--accent));
+  border-color: var(--border);
+}
+.odk-ui nav {
+  height: 71px;
+}
+.odk-ui .tag {
+  background: #352c20;
+  border-radius: 7px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  padding: 4px 9px;
+  color: #ffcf90;
+}
+.odk-ui .tag.online {
+  background: #14352f;
+  color: #93f1da;
+}
+.odk-ui[data-theme='day'] .tag {
+  background: #fff1db;
+  color: #824600;
+  border-color: #ecd7ac;
+}
+.odk-ui[data-theme='day'] .tag.online {
+  background: #daf5e9;
+  color: #0e6954;
+  border-color: #c7e3d7;
+}
+.odk-ui :is(button, select, input) {
+  background: var(--soft-ui);
+  border-color: var(--border);
+  color: var(--pale);
+}
+.odk-ui button:hover,
+.odk-ui select:hover {
+  background: var(--hover-ui);
+}
+.odk-ui button.primary {
+  background: var(--accent);
+  color: #082b29;
+  border-color: transparent;
+}
+.odk-ui[data-theme='day'] button.primary {
+  color: white;
+}
+.odk-ui button.primary:hover {
+  filter: brightness(1.05);
+}
+.odk-ui :is(#connect, #test, #lang) {
+  color: var(--dim);
+  background: none;
+}
+.odk-ui :is(#connect, #test, #lang):hover {
+  color: var(--accent);
+}
+.odk-ui .headline {
+  margin: 31px 0 22px;
+}
+.odk-ui h1 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.35;
+  margin-bottom: 4px;
+  letter-spacing: -1.35px;
+}
+.odk-ui #providers {
+  gap: 22px;
+}
+.odk-ui :is(article, section) {
+  position: relative;
+  border-radius: 18px;
+  box-shadow: 0 7px 18px #00000006;
+}
+.odk-ui article {
+  --tone: #77e7ca;
+  --shade: #1e3e3b;
+  padding: 22px 27px;
+  background:
+    radial-gradient(
+      110% 115% at -12% -45%,
+      color-mix(in srgb, var(--tone) 15%, transparent),
+      transparent
+    ),
+    var(--card);
+}
+.odk-ui article.claude {
+  --tone: #ffb584;
+  --shade: #49312b;
+}
+.odk-ui[data-theme='day'] article {
+  --tone: #007660;
+  --shade: #dcf4ed;
+}
+.odk-ui[data-theme='day'] article.claude {
+  --tone: #af481d;
+  --shade: #ffecdf;
+}
+.odk-ui .badge {
+  font-size: 20px;
+  border-radius: 12px;
+}
+.odk-ui .status {
+  font-size: 12px;
+  font-weight: 550;
+}
+.odk-ui .status:before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  vertical-align: 1px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.odk-ui .stats {
+  justify-content: space-around;
+  gap: 35px;
+  margin: 18px 0 21px;
+}
+.odk-ui .dial {
+  max-width: 188px;
+  width: 39%;
+}
+.odk-ui .dial strong {
+  font-weight: 620;
+  font-size: clamp(29px, 3vw, 45px);
+  letter-spacing: -1.7px;
+}
+.odk-ui .dial:before,
+.odk-ui .dial:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: 50%;
+  pointer-events: none;
+}
+.odk-ui .dial:after {
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--tone) 72%, transparent) 0deg 1.4deg,
+    transparent 1.4deg 6deg
+  );
+  mask: radial-gradient(circle, #0000 67%, black 68% 70%, transparent 71%);
+}
+.odk-ui .dial:before {
+  inset: 20px;
+  background: radial-gradient(
+    circle at center,
+    transparent 48%,
+    color-mix(in srgb, var(--tone) 7%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--tone) 15%, transparent);
+}
+.odk-ui .dial svg circle:first-child {
+  stroke: var(--border);
+}
+.odk-ui .dial svg circle + circle {
+  filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--tone) 22%, transparent));
+}
+.odk-ui .right {
+  max-width: 265px;
+}
+.odk-ui .clock {
+  font: 560 clamp(26px, 2.6vw, 36px) / 1.15 var(--mono);
+  letter-spacing: -0.4px;
+}
+.odk-ui .spark {
+  height: 54px;
+  margin-top: 15px;
+}
+.odk-ui .spark path {
+  stroke: var(--border);
+}
+.odk-ui .weekly b {
+  font-size: 17px;
+}
+.odk-ui .bar {
+  background: var(--border);
+  height: 7px;
+}
+.odk-ui .bar i {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(5% - 1px), var(--card) calc(5% - 1px) 5%),
+    var(--tone);
+}
+.odk-ui .week {
+  padding-top: 15px;
+}
+.odk-ui .pace .title {
+  padding-top: 16px;
+}
+.odk-ui .pace .metrics {
+  padding: 14px 0 20px;
+}
+.odk-ui .pace .metrics > div {
+  font-size: 13px;
+  border-left: 1px solid var(--border);
+  padding-left: 22px;
+}
+.odk-ui .pace .metrics > div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.odk-ui .pace .metrics strong {
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.5px;
+}
+.odk-ui #projection p {
+  font-size: 13px;
+}
+.odk-ui #projection .risk {
+  border: 1px solid #755032;
+  color: #ffca93;
+  background: #30261d;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.odk-ui[data-theme='day'] #projection .risk {
+  border-color: #efd9be;
+  color: #86400f;
+  background: #fff4e6;
+}
+.odk-ui[data-theme='day'] :is(.status.stale, .status.elapsed, #problem, #storage) {
+  color: #98400f;
+}
+.odk-ui[data-theme='day'] dialog:not(.odk-dialog) {
+  background: #fff;
+  border-color: var(--border);
+}
+.odk-ui[data-theme='day'] dialog p {
+  color: var(--dim);
+}
+.odk-ui #diagnose {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.odk-ui .event small {
+  border-radius: 12px;
+  padding: 2px 9px;
+  background: var(--soft-ui);
+}
+.odk-ui .event:hover {
+  background: var(--soft-ui);
+}
+.odk-ui #settings svg {
+  color: var(--accent);
+}
+.odk-ui .activity {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 13px;
+  border-top: 1px solid var(--border);
+  padding: 14px 0 0;
+  flex-wrap: wrap;
+}
+.odk-ui .activity label {
+  font-weight: 500;
+  margin: 0;
+  font-size: 13px;
+}
+.odk-ui .activity input {
+  accent-color: var(--accent);
+  min-width: 100px;
+  flex: 1;
+}
+.odk-ui .activity output {
+  font: 13px var(--mono);
+  color: var(--pale);
+}
+.odk-ui .activity button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .odk-ui article {
+    padding: 19px;
+  }
+  .odk-ui .stats {
+    gap: 19px;
+  }
+  .odk-ui .dial strong {
+    font-size: 26px;
+  }
+  .odk-ui .clock {
+    font-size: 25px;
+  }
+}
+@media (max-width: 760px) {
+  .odk-ui .tag {
+    display: none;
+  }
+  .odk-ui .stats {
+    gap: 21px;
+  }
+  .odk-ui .pace .metrics > div {
+    padding-left: 12px;
+  }
+  .odk-ui .pace .metrics strong {
+    font-size: 17px;
+  }
+  .odk-ui .status {
+    font-size: 11px;
+  }
+}
+@media (max-width: 500px) {
+  .odk-ui .pace .metrics > div:nth-child(odd) {
+    border: 0;
+    padding: 0;
+  }
+  .odk-ui .stats {
+    gap: 13px;
+  }
+  .odk-ui .dial {
+    width: 42%;
+  }
+  .odk-ui .clock {
+    font-size: 22px;
+  }
+  .odk-ui .dial strong {
+    font-size: 25px;
+  }
+  .odk-ui article {
+    padding: 16px;
+  }
+  .odk-ui .dial small {
+    font-size: 11px;
+  }
+  .odk-ui .dial:before {
+    inset: 14px;
+  }
+  .odk-ui .status {
+    max-width: 42%;
+    text-align: right;
+  }
+  .odk-ui .provider h2 {
+    font-size: 17px;
+  }
+  .odk-ui .pace .actions {
+    width: 100%;
+  }
+  .odk-ui #focus {
+    min-width: 0;
+    flex: 1;
+  }
+  .odk-ui .activity output {
+    flex-basis: 100%;
+  }
+}
+.odk-ui .activity {
+  margin: 0 24px 15px;
+}
+</style></head>
+  <body class="odk-ui" data-theme="night" data-product="quotachime">
+    <header>
+      <nav>
+        <div class="logo"><img class="odk-icon" alt="" width="35" height="35" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22768%22%20height%3D%22768%22%20viewBox%3D%220%200%2080%2080%22%3E%0A%20%20%20%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2278%22%20height%3D%2278%22%20rx%3D%2219%22%20fill%3D%22%230D3734%22%2F%3E%0A%20%20%20%3Cg%20transform%3D%22translate(14%2014)%22%20color%3D%22%2386E9D0%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M47%2032a22%2022%200%201%201-6-18M25%2014v14l10%206%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2211%22%20r%3D%224%22%20fill%3D%22currentColor%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+          QuotaChime
+        </div>
+        <span class="tag" id="connection"></span>
+        <div class="spacer"></div>
+        <button id="connect" data-zh="接入说明">Connect</button>
+        <div id="odk-controls">
+ <button type="button" id="odk-find" aria-label="Command menu" aria-keyshortcuts="Control+k Meta+k">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><kbd>Ctrl K</kbd></button>
+ <button type="button" id="odk-theme" aria-label="Change appearance"></button>
+ <button type="button" id="odk-install" aria-haspopup="dialog">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5m6-5v5M6 9h12v3a6 6 0 0 1-12 0V9zm6 9v3"/></svg><span>Install plugin</span>
+ </button></div><button id="lang">中文</button>
+        <button id="settings" aria-label="Alert settings">
+          <svg viewBox="0 0 22 22">
+            <path d="M4 6h6m5 0h3M4 16h3m5 0h6" />
+            <circle cx="12" cy="6" r="2" />
+            <circle cx="9" cy="16" r="2" />
+          </svg>
+          <span data-zh="提醒设置">Alerts</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="headline">
+        <div>
+          <h1 data-zh="额度概览">Usage windows</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="actions">
+          <button id="snooze"></button>
+          <button id="refresh" class="primary"></button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="storage" role="alert" hidden></div>
+      <div id="providers"></div>
+      <section class="pace">
+        <div class="title">
+          <h2 data-zh="消耗速度与预警">Burn rate & forecast</h2>
+          <div class="actions">
+            <select id="focus" aria-label="Usage window"></select>
+            <button id="exportHistory" data-zh="导出 CSV">Export CSV</button>
+          </div>
+        </div>
+        <div id="projection"></div>
+        <div id="sampleTrack" class="activity" hidden>
+          <label for="historyPos" data-zh="查看历史采样">Inspect readings</label>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            id="historyPos"
+            step="1"
+            aria-label="Historical sample position"
+          />
+          <output id="historyValue" for="historyPos"></output>
+          <button id="latestReading" data-zh="最新">Latest</button>
+        </div>
+        <div id="diagnose"></div>
+      </section>
+      <section>
+        <div class="title">
+          <h2 data-zh="提醒记录">Alert history</h2>
+          <button id="test" data-zh="测试提醒">Test alert</button>
+        </div>
+        <div id="events"></div>
+      </section>
+      <footer id="foot"></footer>
+    </main>
+    <dialog id="prefs">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 data-zh="提醒设置">Alert settings</h2>
+      <label for="levels" data-zh="已用额度阈值（百分比，逗号分隔）">
+        Notify at these percentages used
+      </label>
+      <input id="levels" type="text" placeholder="70, 85, 95, 100" />
+      <label class="box">
+        <input type="checkbox" id="desktop" />
+        <span data-zh="启用系统桌面通知">Desktop notifications</span>
+      </label>
+      <label class="box">
+        <input type="checkbox" id="resets" />
+        <span data-zh="到达预计重置时间时提醒">Notify at scheduled reset time</span>
+      </label>
+      <label class="box">
+        <input type="checkbox" id="predict" />
+        <span data-zh="按近期消耗速度提前预警（分钟）">
+          Warn before estimated exhaustion (minutes)
+        </span>
+        <input
+          type="number"
+          id="lead"
+          aria-label="Prediction lead in minutes"
+          min="1"
+          max="240"
+          value="30"
+        />
+      </label>
+      <label class="box">
+        <input type="checkbox" id="quiet" />
+        <span data-zh="设置免打扰时段（本地时间）">Quiet hours in local time</span>
+      </label>
+      <div id="hours">
+        <select id="from" aria-label="From"></select>
+        →
+        <select id="to" aria-label="To"></select>
+      </div>
+      <p data-zh="同一周期内只提醒一次已越过的最高阈值。免打扰时事件仍会记录。">
+        Only the highest newly crossed threshold fires per window. Muted events stay in the log.
+      </p>
+      <div id="problem" role="alert"></div>
+      <button class="primary" id="save" data-zh="保存设置">Save alerts</button>
+    </dialog>
+    <dialog id="help">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 data-zh="接入实时数据">Connect live data</h2>
+      <p
+        data-zh="在项目目录使用 Node.js 20+ 运行下列命令。Windows 也可双击 Start-Windows.cmd。保持该进程运行，关闭网页仍可提醒。"
+      >
+        Run from the project with Node.js 20+. On Windows, double-click Start-Windows.cmd. Leave the
+        watcher running for alerts, even with the browser closed.
+      </p>
+      <pre>node cli.js watch --open</pre>
+      <h3>Codex</h3>
+      <p
+        data-zh="通过本机已登录的 Codex CLI 查询官方额度接口，不启动模型对话。仅显示服务端返回的窗口。"
+      >
+        Uses your signed-in Codex CLI to read account limits without a model turn. Only
+        server-reported windows appear.
+      </p>
+      <h3>Claude Code</h3>
+      <p
+        data-zh="另开终端运行下面的命令，或双击 Claude-Session.cmd。仅本次会话使用额度状态栏，不修改全局配置。需要订阅支持并完成首次 API 响应。"
+      >
+        In a second terminal run the command below or launch Claude-Session.cmd. This session uses
+        the quota status line. Global settings stay intact. A supported plan and the first API
+        response are required.
+      </p>
+      <pre>node cli.js claude</pre>
+      <p data-zh="本地仪表板默认地址为 http://127.0.0.1:47327/。下载的静态网页只演示虚构数据。">
+        The local dashboard defaults to http://127.0.0.1:47327/. The standalone HTML shows synthetic
+        data only.
+      </p>
+    </dialog>
+    <script type="module">
+      // All wall-clock values, including upstream reset times, are Unix seconds.
+const nowSec = () => Math.floor(Date.now() / 1000);
+const defaults = {
+  levels: [70, 85, 95, 100],
+  desktop: true,
+  resets: true,
+  forecastMinutes: 0,
+  muteUntil: 0,
+  quietStart: null,
+  quietEnd: null,
+  lang: 'en',
+};
+const providers = ['codex', 'claude'];
+function newState() {
+  return {
+    version: 1,
+    settings: { ...defaults },
+    windows: {},
+    health: {},
+    history: {},
+    events: [],
+    sent: {},
+  };
+}
+function preferences(prev, input) {
+  const { levels, desktop, resets, muteUntil, quietStart, quietEnd, lang } = { ...prev, ...input };
+  const forecastMinutes = input.forecastMinutes ?? prev.forecastMinutes ?? 0;
+  if (!Number.isInteger(forecastMinutes) || forecastMinutes < 0 || forecastMinutes > 240)
+    throw Error('Prediction lead must be between 0 and 240 minutes.');
+  if (
+    !Array.isArray(levels) ||
+    !levels.length ||
+    levels.length > 8 ||
+    !levels.every((x) => Number.isInteger(x) && x >= 1 && x <= 100)
+  )
+    throw Error('Choose 1–8 percentages between 1 and 100.');
+  if (
+    ![desktop, resets].every((v) => typeof v === 'boolean') ||
+    !Number.isSafeInteger(muteUntil) ||
+    muteUntil < 0 ||
+    !['zh', 'en'].includes(lang)
+  )
+    throw Error('Invalid preferences.');
+  if (
+    !(quietStart == null && quietEnd == null) &&
+    ![quietStart, quietEnd].every((v) => Number.isInteger(v) && v >= 0 && v <= 23)
+  )
+    throw Error('Set both quiet hours in 0–23.');
+  return {
+    levels: [...new Set(levels)].sort((a, b) => a - b),
+    desktop,
+    resets,
+    muteUntil,
+    quietStart,
+    quietEnd,
+    lang,
+    forecastMinutes,
+  };
+}
+
+function windowValue(provider, minutes, used, reset, at) {
+  if (
+    !Number.isInteger(minutes) ||
+    minutes < 1 ||
+    minutes > 527040 ||
+    !Number.isFinite(used) ||
+    used < 0 ||
+    used > 100
+  )
+    return null;
+  return {
+    id: provider + '-' + minutes,
+    provider,
+    minutes,
+    used,
+    reset: Number.isSafeInteger(reset) && reset > 0 && reset < 1e11 ? reset : null,
+    at,
+  };
+}
+function fromCodex(result, at = nowSec()) {
+  const snapshot = result?.rateLimitsByLimitId?.codex ?? result?.rateLimits;
+  if (!snapshot || (snapshot.limitId && snapshot.limitId !== 'codex')) return [];
+  return [snapshot.primary, snapshot.secondary]
+    .filter(Boolean)
+    .map((w) => windowValue('codex', w.windowDurationMins, w.usedPercent, w.resetsAt, at))
+    .filter(Boolean);
+}
+function fromClaude(status, at = nowSec()) {
+  return [
+    ['five_hour', 300],
+    ['seven_day', 10080],
+  ]
+    .map(([key, minutes]) => {
+      const w = status?.rate_limits?.[key];
+      return windowValue('claude', minutes, w?.used_percentage, w?.resets_at, at);
+    })
+    .filter(Boolean);
+}
+function ingest(state, provider, rows, at = nowSec(), error = null) {
+  if (!providers.includes(provider) || !Number.isSafeInteger(at) || at < 0)
+    throw Error('Invalid source.');
+  const prev = state.health[provider];
+  if (prev && prev.at > at) return;
+  const ids = [];
+  for (const raw of rows) {
+    const w = windowValue(provider, raw.minutes, raw.used, raw.reset, at);
+    if (!w || ids.includes(w.id)) continue;
+    ids.push(w.id);
+    const old = state.windows[w.id];
+    const series = (state.history[w.id] ??= []);
+    if (series.at(-1)?.at === at) series[series.length - 1] = { at, used: w.used, reset: w.reset };
+    else if (
+      !old ||
+      w.reset !== old.reset ||
+      w.used !== old.used ||
+      at - (series.at(-1)?.at ?? 0) >= 300
+    )
+      series.push({ at, used: w.used, reset: w.reset });
+    state.history[w.id] = series.filter((pt) => at - pt.at < 7 * 86400).slice(-2048);
+    state.windows[w.id] = w;
+  }
+  // A successful full snapshot can remove a rolling window. Retain its history only.
+  if (ids.length && !error) {
+    for (const w of Object.values(state.windows))
+      if (w.provider === provider && !ids.includes(w.id)) {
+        delete state.windows[w.id];
+      }
+  }
+  state.health[provider] = { at, ids, error: error || (ids.length ? null : 'unavailable') };
+}
+function statusOf(state, w, now = nowSec()) {
+  if (!w) return 'waiting';
+  if (w.reset && now >= w.reset) return 'elapsed';
+  const h = state.health[w.provider];
+  if (!h?.ids.includes(w.id) || h.error || now - w.at > 600 || w.at - now > 60) return 'stale';
+  return 'live';
+}
+function quiet(settings, now) {
+  if (now < settings.muteUntil) return true;
+  const { quietStart: a, quietEnd: b } = settings,
+    hour = new Date(now * 1000).getHours();
+  if (a === null || b === null || a === b) return false;
+  return a < b ? hour >= a && hour < b : hour >= a || hour < b;
+}
+function label(minutes, zh = false) {
+  if (minutes % 1440 === 0) return minutes / 1440 + (zh ? ' 天' : 'd');
+  if (minutes % 60 === 0) return minutes / 60 + (zh ? ' 小时' : 'h');
+  return minutes + (zh ? ' 分钟' : 'm');
+}
+function describe(event, zh = false) {
+  const name = event.provider === 'claude' ? 'Claude Code' : 'Codex';
+  const title = name + ' · ' + label(event.minutes, zh);
+  if (event.kind === 'pace')
+    return (
+      title +
+      (zh ? ' 按近期速度约 ' : ' may run out in ~') +
+      event.estimate +
+      (zh ? ' 分钟后用尽' : ' min at the current pace')
+    );
+  if (event.kind === 'reset' && event.confirmed)
+    return (
+      title +
+      (zh ? ' 已收到新周期读数，当前使用 ' : ' new window observed, ') +
+      Number(event.used.toFixed(1)) +
+      (zh ? '%' : '% used')
+    );
+  if (event.kind === 'reset')
+    return (
+      title + (zh ? ' 已到预计重置时间，等待新读数' : ' reset time reached. Awaiting fresh data.')
+    );
+  return (
+    title +
+    (zh ? ' 已使用 ' : ' used ') +
+    Number(event.used.toFixed(1)) +
+    '%' +
+    (zh ? '，剩余 ' : ' · ') +
+    Number((100 - event.used).toFixed(1)) +
+    '%' +
+    (zh ? '' : ' left')
+  );
+}
+
+// Returns newly due events. Persist state before delivery to deduplicate restarts.
+// A reset deadline is not evidence of a fresh 0% sample.
+function pulse(state, now = nowSec()) {
+  const fired = [];
+  const { levels, resets } = state.settings;
+  for (const w of Object.values(state.windows)) {
+    if (state.health[w.provider]?.error === 'disabled') continue;
+    const status = statusOf(state, w, now);
+    const previous = state.sent[w.id];
+    const changed =
+      !previous ||
+      (w.reset !== null && (!previous.reset || Math.abs(previous.reset - w.reset) > 90)) ||
+      (w.reset === null && previous.used - w.used > 20);
+    // Either the timer or a new data point can arrive first at the reset boundary.
+    if (
+      changed &&
+      resets &&
+      previous?.reset &&
+      !previous.resetSent &&
+      previous.reset <= now &&
+      now - previous.reset <= 120 &&
+      w.at >= previous.reset &&
+      w.reset > now &&
+      status === 'live'
+    ) {
+      const event = {
+        provider: w.provider,
+        minutes: w.minutes,
+        at: now,
+        kind: 'reset',
+        confirmed: true,
+        level: 0,
+        used: w.used,
+        muted: quiet(state.settings, now) || !state.settings.desktop,
+      };
+      fired.push(event);
+      state.events.unshift(event);
+    }
+    if (changed) state.sent[w.id] = { reset: w.reset, level: 0, resetSent: false, used: w.used };
+    const sent = state.sent[w.id];
+    sent.used = w.used;
+    const level = levels.filter((v) => w.used >= v).at(-1);
+    let kind = null;
+    if (status === 'live' && level > sent.level) {
+      sent.level = level;
+      kind = 'threshold';
+    } else if (
+      status === 'live' &&
+      state.settings.forecastMinutes &&
+      !sent.paceSent &&
+      sent.evaluatedAt !== w.at
+    ) {
+      sent.evaluatedAt = w.at;
+      const prediction = forecast(state, w, now);
+      if (prediction.risk && prediction.minutes <= state.settings.forecastMinutes && w.used < 100) {
+        if (sent.paceSince == null) sent.paceSince = w.at;
+        else if (w.at - sent.paceSince >= 60) {
+          sent.paceSent = true;
+          sent.estimate = prediction.minutes;
+          kind = 'pace';
+        }
+      } else sent.paceSince = null;
+    } else if (status === 'elapsed' && !sent.resetSent) {
+      sent.resetSent = true;
+      if (resets && now - w.reset <= 120) kind = 'reset';
+    }
+    if (kind) {
+      const event = {
+        provider: w.provider,
+        minutes: w.minutes,
+        at: now,
+        kind,
+        ...(kind === 'pace' ? { estimate: sent.estimate } : {}),
+        level: level ?? 0,
+        used: w.used,
+        muted: quiet(state.settings, now) || !state.settings.desktop,
+      };
+      fired.push(event);
+      state.events.unshift(event);
+    }
+  }
+  state.events.length = Math.min(80, state.events.length);
+  return fired;
+}
+
+// Slopes use percentage points per hour. Never infer a missing provider window.
+function forecast(state, w, now = nowSec()) {
+  if (!w || statusOf(state, w, now) !== 'live') return { reason: 'stale' };
+  if (!w.reset) return { reason: 'no-reset' };
+  if (w.used >= 100) return { reason: 'exhausted' };
+  const points = [{ at: w.at, used: w.used, reset: w.reset }];
+  const span = w.minutes >= 1440 ? 21600 : 3600;
+  for (const p of (state.history[w.id] ?? []).slice().reverse()) {
+    const next = points.at(-1);
+    if (p.at >= next.at) continue;
+    if (
+      w.at - p.at > span ||
+      p.reset == null ||
+      Math.abs(p.reset - w.reset) > 90 ||
+      next.at - p.at > 900 ||
+      p.used > next.used
+    )
+      break;
+    // Time bucket the series so a burst of writes cannot dominate a fit.
+    if (next.at - p.at >= span / 90) points.push(p);
+  }
+  const duration = w.at - points.at(-1).at;
+  const allowance = ((100 - w.used) * 3600) / (w.reset - now);
+  const base = { samples: points.length, span: duration, allowance };
+  if (points.length < 4 || duration < 900) return { ...base, reason: 'warming' };
+  if (w.used - points.at(-1).used < 1) return { ...base, reason: 'flat' };
+  const slopes = [];
+  for (let i = 0; i < points.length; i++)
+    for (let j = i + 1; j < points.length; j++) {
+      const seconds = points[i].at - points[j].at;
+      if (seconds >= Math.max(120, duration / 6))
+        slopes.push((3600 * (points[i].used - points[j].used)) / seconds);
+    }
+  slopes.sort((a, b) => a - b);
+  const q = (f) => slopes[Math.floor(f * (slopes.length - 1))];
+  const rate = q(0.5),
+    low = q(0.25),
+    high = q(0.75);
+  if (!rate || !Number.isFinite(rate)) return { ...base, reason: 'flat' };
+  const eta = w.at + Math.ceil(((100 - w.used) * 3600) / rate);
+  // Wait for another sample instead of reporting a deadline already in the past.
+  if (eta <= now) return { ...base, reason: 'stale' };
+  const minutes = Math.ceil((eta - now) / 60);
+  return {
+    ...base,
+    reason: 'ready',
+    rate,
+    low,
+    high,
+    eta,
+    minutes,
+    risk: low > allowance && eta < w.reset,
+  };
+}
+
+function historyCSV(state, now = nowSec()) {
+  const out = ['provider,window_minutes,observed_utc,used_percent,reset_utc'];
+  for (const [key, series] of Object.entries(state.history)) {
+    if (!/^(codex|claude)-\d+$/.test(key)) continue;
+    const [provider, minutes] = key.split('-');
+    for (const p of series) {
+      if (!Number.isFinite(p.used) || p.at < now - 604800 || p.at > now + 60) continue;
+      out.push(
+        [
+          provider,
+          minutes,
+          new Date(p.at * 1000).toISOString(),
+          p.used,
+          p.reset ? new Date(p.reset * 1000).toISOString() : '',
+        ].join(','),
+      );
+    }
+  }
+  return out.join('\r\n') + '\r\n';
+}
+
+const examples = {
+  'claude-status.json': {
+    rate_limits: {
+      five_hour: { used_percentage: 41.5, resets_at: 1900000000 },
+      seven_day: { used_percentage: 39, resets_at: 1900500000 },
+    },
+  },
+  'codex-response.json': {
+    rateLimits: {
+      limitId: 'codex',
+      primary: { windowDurationMins: 300, usedPercent: 82, resetsAt: 1900000000 },
+      secondary: { windowDurationMins: 10080, usedPercent: 51, resetsAt: 1900500000 },
+    },
+  },
+};
+function demoState(now = nowSec()) {
+  const state = newState();
+  for (let i = 0; i < 36; i++) {
+    const at = now - (35 - i) * 240;
+    ingest(
+      state,
+      'codex',
+      fromCodex(
+        {
+          rateLimits: {
+            primary: {
+              windowDurationMins: 300,
+              usedPercent: 10 + 2 * i + Math.floor(i / 15),
+              resetsAt: now + 5275,
+            },
+            secondary: {
+              windowDurationMins: 10080,
+              usedPercent: 46 + Math.floor(i / 7),
+              resetsAt: now + 243680,
+            },
+          },
+        },
+        at,
+      ),
+      at,
+    );
+    ingest(
+      state,
+      'claude',
+      fromClaude(
+        {
+          rate_limits: {
+            five_hour: {
+              used_percentage: 12 + Math.floor(i * 0.79) + 2 * Math.floor(i / 19),
+              resets_at: now + 10185,
+            },
+            seven_day: { used_percentage: 32 + Math.floor(i / 5), resets_at: now + 342060 },
+          },
+        },
+        at,
+      ),
+      at,
+    );
+    pulse(state, at);
+  }
+  return state;
+}
+
+const $ = (id) => document.getElementById(id);
+const live = !!document.querySelector('meta[name="quotachime"]');
+let zh = (new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh');
+let data = live ? newState() : demoState(),
+  failed = false,
+  noticeTimer,
+  editRevision;
+const tr = (en, cn) => (zh ? cn : en);
+function text(el, value) {
+  el.textContent = value;
+}
+function notice(value) {
+  clearTimeout(noticeTimer);
+  $('notice').hidden = false;
+  text($('notice'), value);
+  noticeTimer = setTimeout(() => ($('notice').hidden = true), 6500);
+}
+const timeLabel = (t) =>
+  new Date(t * 1000).toLocaleString(zh ? 'zh-CN' : 'en-GB', {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+function percent(n) {
+  return Number(n.toFixed(1)) + '%';
+}
+function countdown(at) {
+  if (!at) return '—';
+  const diff = Math.max(0, at - nowSec()),
+    d = Math.floor(diff / 86400);
+  const clock = [Math.floor(diff / 3600) % 24, Math.floor(diff / 60) % 60, diff % 60]
+    .map((x) => ('0' + x).slice(-2))
+    .join(':');
+  return d ? d + tr('d ', ' 天 ') + clock : clock;
+}
+function statusName(status) {
+  return {
+    live: tr('Current', '有效'),
+    waiting: tr('Waiting', '等待数据'),
+    elapsed: tr('Reset due', '等待新读数'),
+    stale: tr('Stale', '读数过期'),
+  }[status];
+}
+let inspectAt = null;
+function chart(w) {
+  const series = data.history[w.id].filter((p) => p.reset === w.reset);
+  if (series.length < 2)
+    return '<p class="sub">' + tr('Collecting history…', '正在积累历史记录…') + '</p>';
+  const first = series[0].at;
+  const line = series
+    .map(
+      (v) =>
+        (((v.at - first) / Math.max(1, series.at(-1).at - first)) * 260).toFixed(1) +
+        ',' +
+        (50 - v.used * 0.47).toFixed(1),
+    )
+    .join(' ');
+  const selected =
+    $('focus').value === w.id && inspectAt != null
+      ? series.find((p) => p.at === inspectAt)
+      : series.at(-1);
+  const cx = selected ? ((selected.at - first) / Math.max(1, series.at(-1).at - first)) * 260 : 0;
+  const cy = selected ? 50 - selected.used * 0.47 : 0;
+  return `<svg class="spark" viewBox="-4 -4 268 62" preserveAspectRatio="none" aria-label="Usage in this window"><path stroke="#304050" d="M0 6H260M0 26H260 M0 51H260" stroke-dasharray="3 4"/><polygon points="0,53 ${line} 260,53" fill="var(--tone)" opacity=".11"/><polyline points="${line}" fill="none" stroke="var(--tone)" stroke-width="2.4"/>
+  ${selected ? `<line x1="${cx}" y1="0" x2="${cx}" y2="54" stroke="var(--tone)" stroke-dasharray="2 3" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--tone)" stroke="var(--card)" stroke-width="1.3"/>` : ''}</svg>`;
+}
+function renderCard(provider) {
+  const all = Object.values(data.windows)
+    .filter((w) => w.provider === provider)
+    .sort((a, b) => a.minutes - b.minutes);
+  const main = all.find((w) => w.minutes === 300);
+  const health = data.health[provider];
+  const status = statusOf(data, main || all[0]);
+  const name = provider === 'codex' ? 'Codex' : 'Claude Code';
+  const header = `<div class="provider"><span class="badge">${provider === 'codex' ? '&gt;_' : '✳'}</span><h2>${name}</h2><span class="status ${status}">${live ? statusName(status) : tr('Sample', '样例')} · ${all.length ? timeLabel(all[0].at) : '—'}</span></div>`;
+  let detail = '';
+  if (main) {
+    const remaining = 100 - main.used;
+    const past = status === 'elapsed';
+    detail = `<div class="stats"><div class="dial"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="none" stroke="#253342" stroke-width="10"/><circle cx="75" cy="75" r="66" fill="none" stroke="var(--tone)" stroke-width="10" pathLength="100" stroke-dasharray="${past ? 0 : remaining} 100" stroke-linecap="round"/></svg>
+     <div><strong>${past ? '—' : percent(remaining)}</strong><small>${tr('5h quota left', '5 小时剩余')}</small></div></div>
+     <div class="right"><div class="cap">${tr('Reset in', '距离重置')}</div><div class="clock">${countdown(main.reset)}</div>
+     <div class="sub">${past ? statusName(status) : main.reset ? timeLabel(main.reset) : tr('Unknown reset', '未知重置时间')}</div>${chart(main)}</div></div>`;
+  } else {
+    let msg = all.length
+      ? tr('No 5-hour window reported by the provider.', '服务未返回 5 小时额度。')
+      : provider === 'claude'
+        ? tr(
+            'Run a bridged Claude session and wait for its first usage report.',
+            '启动已接入的 Claude 会话，等待首个额度读数。',
+          )
+        : tr('Waiting for the Codex CLI.', '等待 Codex CLI 读数。');
+    const errors = {
+      account: tr('Sign in to Codex and check account access.', '请登录 Codex 并检查账户权限。'),
+      disabled: tr('Codex polling is disabled.', 'Codex 轮询已关闭。'),
+      'not-installed': tr('Codex CLI was not found.', '未找到 Codex CLI。'),
+      unavailable: tr('No quota windows were returned.', '服务未返回可用额度。'),
+      timeout: tr('Codex query timed out. Retrying.', '查询超时，稍后自动重试。'),
+      disconnected: tr('Codex disconnected. Retrying.', 'Codex 连接中断，将自动重试。'),
+      bridge: tr('Check the local Claude snapshot.', '请检查 Claude 本地快照。'),
+    };
+    detail = `<div class="nodata">${errors[health?.error] || msg}<button class="guide">${tr('Connection guide', '接入说明')} ↗</button></div>`;
+  }
+  const more = all
+    .filter((w) => w !== main)
+    .map((w) => {
+      const phase = statusOf(data, w);
+      return `<div class="week"><div class="weekly">${label(w.minutes, zh)} · ${tr('remaining', '剩余')}<b>${phase === 'elapsed' ? '—' : percent(100 - w.used)}</b></div>
+   <div class="bar"><i style="width:${phase === 'elapsed' ? 0 : 100 - w.used}%"></i></div>
+   <div class="timing"><span>${phase === 'live' ? tr('Reset ', '重置于 ') + (w.reset ? timeLabel(w.reset) : '—') : statusName(phase)}</span><span>${countdown(w.reset)}</span></div></div>`;
+    })
+    .join('');
+  return `<article class="${provider}">${header}${detail}${more}</article>`;
+}
+function draw() {
+  drawProjection();
+  text(
+    $('connection'),
+    live
+      ? failed
+        ? tr('Disconnected', '已断开')
+        : tr('Local', '本机')
+      : tr('Demo data', '模拟数据'),
+  );
+  $('connection').classList.toggle('online', live && !failed);
+  text(
+    $('subtitle'),
+    live
+      ? failed
+        ? tr('Watcher offline. Showing last known data.', '监控已断开，以下为上次读数。')
+        : tr(
+            'Codex every ' + data.interval + 's · Claude via status line',
+            'Codex 每 ' + data.interval + ' 秒轮询 · Claude 通过状态栏更新',
+          )
+      : tr(
+          'Explore with sample data. Connect for real notifications.',
+          '这里使用虚构样例。接入本机后可接收真实提醒。',
+        ),
+  );
+  text(
+    $('snooze'),
+    data.settings.muteUntil > nowSec()
+      ? tr('Unmute', '取消静音')
+      : tr('Mute 1 hour', '静音 1 小时'),
+  );
+  text(
+    $('refresh'),
+    live
+      ? data.busy
+        ? tr('Checking…', '查询中…')
+        : tr('Refresh', '刷新')
+      : tr('Connect live', '接入实时数据'),
+  );
+  $('refresh').disabled = !!data.busy;
+  $('providers').innerHTML = providers.map(renderCard).join('');
+  for (const b of document.querySelectorAll('.guide')) b.onclick = () => $('help').showModal();
+  $('events').replaceChildren();
+  for (const event of data.events) {
+    const row = document.createElement('div');
+    row.className = 'event';
+    const dot = document.createElement('i');
+    dot.className = event.provider;
+    const time = document.createElement('time');
+    time.textContent = timeLabel(event.at);
+    const note = document.createElement('small');
+    text(
+      note,
+      !live
+        ? tr('Sample', '模拟')
+        : event.muted
+          ? tr('Muted', '已静音')
+          : event.delivery === 'pending'
+            ? tr('Queued', '队列中')
+            : event.delivery === 'expired'
+              ? tr('Expired', '已过期')
+              : event.delivery === 'failed'
+                ? tr('OS notification failed', '通知失败')
+                : event.delivery === 'requested'
+                  ? tr('Sent to OS', '已交系统处理')
+                  : tr('Recorded', '已记录'),
+    );
+    row.append(dot, time, document.createTextNode(describe(event, zh)), note);
+    $('events').append(row);
+  }
+  if (!data.events.length)
+    $('events').innerHTML = '<div class="event">' + tr('No alerts yet.', '暂无提醒。') + '</div>';
+  text(
+    $('foot'),
+    tr('Thresholds on usage: ', '按已用额度提醒 · ') +
+      data.settings.levels.join('% / ') +
+      '% · ' +
+      tr('Readings older than 10 minutes are stale.', '超过 10 分钟的读数标记为过期。'),
+  );
+}
+async function api(route, payload) {
+  const response = await fetch('/api/' + route, {
+    method: payload ? 'POST' : 'GET',
+    headers: { 'X-QuotaChime': 'dashboard', 'Content-Type': 'application/json' },
+    body: payload ? JSON.stringify(payload) : undefined,
+  });
+  if (response.status === 409) throw Error('conflict');
+  if (!response.ok) throw Error('Request failed');
+  return response.json();
+}
+async function update() {
+  if (live) {
+    try {
+      data = await api('state');
+      failed = false;
+    } catch {
+      failed = true;
+    }
+  }
+  draw();
+}
+async function savePrefs(change, revision = data.settingsRevision) {
+  const value = preferences(data.settings, change);
+  if (live) data.settingsRevision = (await api('preferences', { ...value, revision })).revision;
+  data.settings = value;
+  draw();
+}
+function translate() {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  for (const el of document.querySelectorAll('[data-zh]')) {
+    el.dataset.en ??= el.textContent;
+    text(el, tr(el.dataset.en, el.dataset.zh));
+  }
+  text($('lang'), tr('中文', 'EN'));
+  draw();
+}
+$('lang').onclick = async () => {
+  zh = !zh;
+  translate();
+  try {
+    await savePrefs({ lang: zh ? 'zh' : 'en' });
+  } catch {
+    notice(tr('Settings unavailable.', '暂时无法保存。'));
+  }
+};
+$('settings').onclick = () => {
+  const s = data.settings;
+  editRevision = data.settingsRevision;
+  $('predict').checked = !!s.forecastMinutes;
+  $('lead').value = s.forecastMinutes || 30;
+  $('lead').disabled = !s.forecastMinutes;
+  $('levels').value = s.levels.join(', ');
+  $('desktop').checked = s.desktop;
+  $('resets').checked = s.resets;
+  $('quiet').checked = s.quietStart !== null;
+  $('hours').hidden = !$('quiet').checked;
+  $('from').value = s.quietStart ?? 22;
+  $('to').value = s.quietEnd ?? 8;
+  text($('problem'), '');
+  $('prefs').showModal();
+};
+for (const id of ['from', 'to'])
+  for (let n = 0; n < 24; n++) $(id).add(new Option(('0' + n).slice(-2) + ':00', n));
+$('quiet').onchange = () => {
+  $('hours').hidden = !$('quiet').checked;
+};
+$('save').onclick = async () => {
+  try {
+    await savePrefs(
+      {
+        forecastMinutes: $('predict').checked ? Number($('lead').value) || -1 : 0,
+        levels: $('levels')
+          .value.trim()
+          .split(/[\s,，]+/)
+          .map(Number),
+        desktop: $('desktop').checked,
+        resets: $('resets').checked,
+        lang: zh ? 'zh' : 'en',
+        quietStart: $('quiet').checked ? +$('from').value : null,
+        quietEnd: $('quiet').checked ? +$('to').value : null,
+      },
+      editRevision,
+    );
+    $('prefs').close();
+    notice(
+      live
+        ? tr('Settings saved.', '设置已保存。')
+        : tr('Updated for this demo only.', '仅本次演示生效。'),
+    );
+  } catch (error) {
+    text(
+      $('problem'),
+      error.message === 'conflict'
+        ? tr(
+            'Another tab changed your settings. Reopen this panel.',
+            '其他标签页已更改设置，请重新打开设置面板。',
+          )
+        : tr(
+            'Check thresholds (1–100), prediction lead (1–240) and watcher.',
+            '请检查阈值、提前量（1–240 分钟）和监控进程。',
+          ),
+    );
+  }
+};
+$('test').onclick = async () => {
+  if (!live)
+    return notice(
+      tr('Demo · No operating system notification is sent.', '演示模式不会发送系统通知。'),
+    );
+  try {
+    const { sent } = await api('test', {});
+    notice(
+      sent
+        ? tr(
+            'Requested. Check system notification permissions if nothing appears.',
+            '已请求系统通知。如未显示，请检查系统通知权限。',
+          )
+        : tr('System notification unavailable.', '系统通知不可用。'),
+    );
+  } catch {
+    notice(tr('Watcher offline.', '监控进程已断开。'));
+  }
+};
+$('connect').onclick = () => $('help').showModal();
+$('refresh').onclick = async () => {
+  if (!live) return $('help').showModal();
+  try {
+    const response = await api('refresh', {});
+    if (!response.started)
+      notice(
+        tr(
+          'Please wait at least 15 seconds between Codex refreshes.',
+          '手动刷新间隔至少为 15 秒。',
+        ),
+      );
+    await update();
+  } catch {
+    notice(tr('Check the watcher.', '请检查本地监控进程。'));
+  }
+};
+$('snooze').onclick = () =>
+  savePrefs({ muteUntil: data.settings.muteUntil > nowSec() ? 0 : nowSec() + 3600 }).catch(() =>
+    notice(tr('Could not save.', '保存失败。')),
+  );
+$('predict').onchange = () => {
+  $('lead').disabled = !$('predict').checked;
+};
+$('focus').onchange = () => {
+  inspectAt = null;
+  draw();
+};
+$('historyPos').oninput = () => {
+  inspectAt = data.history[$('focus').value]?.[+$('historyPos').value]?.at ?? null;
+  draw();
+};
+$('latestReading').onclick = () => {
+  inspectAt = null;
+  draw();
+};
+$('exportHistory').onclick = async () => {
+  try {
+    const response = live
+      ? await fetch('/api/history', { headers: { 'X-QuotaChime': 'dashboard' } })
+      : null;
+    if (live && !response.ok) throw Error();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(
+      live ? await response.blob() : new Blob([historyCSV(data)], { type: 'text/csv' }),
+    );
+    a.download = live ? 'usage.csv' : 'synthetic-usage.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  } catch {
+    notice(tr('Export unavailable.', '无法导出。'));
+  }
+};
+function drawProjection() {
+  const focus = $('focus'),
+    list = Object.values(data.windows);
+  const ids = JSON.stringify([zh, ...list.map((w) => w.id)]);
+  if (focus.dataset.ids !== ids) {
+    const old = focus.value;
+    focus.replaceChildren(
+      ...list.map(
+        (w) =>
+          new Option(
+            (w.provider === 'codex' ? 'Codex' : 'Claude') + ' · ' + label(w.minutes, zh),
+            w.id,
+          ),
+      ),
+    );
+    if (list.some((w) => w.id === old)) focus.value = old;
+    focus.dataset.ids = ids;
+  }
+  $('storage').hidden = !(data.storageError || data.recovered);
+  text(
+    $('storage'),
+    data.storageError
+      ? tr(
+          'Storage unavailable. Pending alerts will retry after a successful write.',
+          '写入失败，恢复后会重试待发送的提醒。',
+        )
+      : tr('Recovered from the last valid snapshot.', '已从上次有效的快照恢复。'),
+  );
+  const panel = $('projection');
+  panel.replaceChildren();
+  const w = data.windows[focus.value];
+  const points = data.history[focus.value] ?? [];
+  $('sampleTrack').hidden = points.length < 2;
+  if (points.length) {
+    const ix = inspectAt === null ? -1 : points.findIndex((p) => p.at === inspectAt);
+    if (ix < 0) inspectAt = null;
+    const index = ix < 0 ? points.length - 1 : ix,
+      pt = points[index];
+    $('historyPos').max = points.length - 1;
+    $('historyPos').value = index;
+    $('historyValue').textContent =
+      timeLabel(pt.at) + ' · ' + percent(pt.used) + tr(' used', ' 已用');
+    $('historyPos').setAttribute('aria-valuetext', $('historyValue').textContent);
+    $('latestReading').disabled = inspectAt === null;
+  }
+  focus.hidden = !list.length;
+  const f = failed ? { reason: 'stale' } : forecast(data, w);
+  const reasons = {
+    warming: tr(
+      'At least four readings over 15 minutes are needed.',
+      '需要至少 4 个样本，覆盖 15 分钟。',
+    ),
+    flat: tr('Insufficient change to estimate a rate.', '近期用量变化不足，暂不预测。'),
+    stale: tr('Waiting for a fresh, active window.', '等待有效窗口的新读数。'),
+    'no-reset': tr('Provider did not specify a reset.', '缺少服务端重置时间。'),
+    exhausted: tr('Window exhausted. Awaiting reset.', '本周期额度已用尽。'),
+  };
+  if (f.reason === 'ready') {
+    const metrics = document.createElement('div');
+    metrics.className = 'metrics';
+    const stat = (title, val) => {
+      const cell = document.createElement('div'),
+        b = document.createElement('strong');
+      b.textContent = val;
+      cell.append(title, b);
+      metrics.append(cell);
+    };
+    stat(tr('Recent rate', '近期消耗'), f.rate.toFixed(2) + tr(' pp/h', ' 百分点/时'));
+    stat(tr('Rate until reset', '可持续速度'), f.allowance.toFixed(2) + tr(' pp/h', ' 百分点/时'));
+    stat(
+      tr('Estimated runway', '预计可用时长'),
+      f.eta < w.reset ? '~' + f.minutes + tr(' min', ' 分钟') : tr('Through reset', '可用至重置'),
+    );
+    stat(tr('Sample range', '采样跨度'), Math.floor(f.span / 60) + tr(' min', ' 分钟'));
+    panel.append(metrics);
+    const line = document.createElement('p');
+    line.className = f.risk ? 'risk' : '';
+    line.textContent =
+      (f.risk ? tr('Likely to run out early. ', '按当前速度可能提前用尽。') : '') +
+      tr(
+        'Estimate from recent samples, not a provider reading. Middle 50% of slopes: ',
+        '按近期样本估算。中间 50% 的消耗速度为 ',
+      ) +
+      f.low.toFixed(1) +
+      '–' +
+      f.high.toFixed(1) +
+      tr(' pp/h.', ' 百分点/时。');
+    panel.append(line);
+  } else text(panel, reasons[f.reason]);
+  text(
+    $('diagnose'),
+    !live
+      ? tr('Synthetic readings · CSV contains sample data', '虚构读数 · CSV 导出仅含示例数据')
+      : tr('Profile ', '配置 ') +
+          (data.profile || 'default') +
+          ' · ' +
+          (data.codex
+            ? tr('Next Codex check in ', '下次查询 ') + countdown(data.nextPoll)
+            : tr('Codex disabled', 'Codex 已停用')) +
+          (data.failures ? ' · ' + tr('Failures ', '连续失败 ') + data.failures : ''),
+  );
+}
+if (live) {
+  await update();
+  if (!failed)
+    zh = (new URLSearchParams(location.search).get('lang') || data.settings.lang) === 'zh';
+}
+translate();
+setInterval(update, 2000);
+
+    </script>
+  <script type="module">// Only the selected color scheme is remembered. Install commands are text.
+(() => {
+  const product = {"name":"quotachime","version":"0.3.0","initial":"night","title":"QuotaChime","short":"Check coding assistant quota and reset windows","skill":"quota-status","color":"#058571","en":"Show my last observed quota windows and point out stale readings.","zh":"检查我的 Codex 和 Claude Code 剩余额度与重置时间。","shot":"overview.png","runtime":["core.js","notify.js","sources.js","storage.js","watch.js"],"actions":[["settings","Configure alerts","设置提醒"],["refresh","Refresh or connect","刷新或接入"],["test","Test alert","测试提醒"],["exportHistory","Export usage CSV","导出额度 CSV"],["snooze","Mute or unmute alerts","切换静音"]]};
+  const { name, version, initial, title, skill } = product;
+  const by = (id) => document.getElementById(id);
+  const cn = () => document.documentElement.lang.startsWith('zh');
+  const say = (en, zh) => (cn() ? zh : en);
+  const make = (tag, txt, cls) => {
+    const el = document.createElement(tag);
+    if (txt != null) el.textContent = txt;
+    if (cls) el.className = cls;
+    return el;
+  };
+  const github = 'https://github.com/HuaFlower2004/' + name;
+  const packageKey = name + '@odk-' + name;
+  const url = new URL(location.href);
+  const query = url.searchParams;
+  let host = 'codex';
+  const appearance = by('odk-theme');
+  const key = 'opendevkit.appearance.' + name;
+  const valid = (theme) => theme === 'night' || theme === 'day';
+  function setTheme(theme, persist) {
+    if (!valid(theme)) return;
+    document.body.classList.add('odk-repaint');
+    document.body.dataset.theme = theme;
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => document.body.classList.remove('odk-repaint')),
+    );
+    if (persist)
+      try {
+        localStorage.setItem(key, theme);
+      } catch {}
+    const night = theme === 'night';
+    const label = night
+      ? say('Switch to light mode', '切换浅色外观')
+      : say('Switch to dark mode', '切换深色外观');
+    appearance.setAttribute('aria-label', label);
+    appearance.title = label;
+    appearance.innerHTML = night
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg>';
+  }
+  function toggle() {
+    setTheme(document.body.dataset.theme === 'night' ? 'day' : 'night', true);
+  }
+  let saved = initial;
+  try {
+    saved = localStorage.getItem(key) || initial;
+  } catch {}
+  setTheme(valid(query.get('theme')) ? query.get('theme') : saved, false);
+  appearance.onclick = toggle;
+  if (/Mac|iPhone|iPad/.test(navigator.platform))
+    by('odk-find').querySelector('kbd').textContent = '⌘ K';
+  function localize() {
+    by('odk-install').querySelector('span').textContent = say('Install plugin', '安装插件');
+    by('odk-install').setAttribute('aria-label', say('Install plugin', '安装插件'));
+    by('odk-install').title = say('Install plugin', '安装插件');
+    by('odk-find').title = say('Find a command', '搜索操作');
+    by('odk-find').setAttribute('aria-label', by('odk-find').title);
+    setTheme(document.body.dataset.theme, false);
+  }
+  new MutationObserver(localize).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang'],
+  });
+  localize();
+  const createDialog = (id) => {
+    const d = make('dialog', null, 'odk-dialog');
+    d.id = id;
+    document.body.append(d);
+    d.addEventListener('click', (e) => {
+      if (e.target === d) {
+        const b = d.getBoundingClientRect();
+        if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+          d.close();
+      }
+    });
+    return d;
+  };
+  const guide = createDialog('odk-guide'),
+    palette = createDialog('odk-palette');
+  function button(label, fn, cls) {
+    const b = make('button', label, cls);
+    b.type = 'button';
+    b.onclick = fn;
+    return b;
+  }
+  function link(label, path) {
+    const a = make('a', label + ' ↗');
+    a.href = path;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+  function heading(d, label) {
+    const h = make('h2', label);
+    h.id = d.id + '-title';
+    d.setAttribute('aria-labelledby', h.id);
+    const row = make('div', null, 'odk-title'),
+      x = button('×', () => d.close(), 'odk-close');
+    x.setAttribute('aria-label', say('Close', '关闭'));
+    row.append(h, x);
+    return row;
+  }
+  function command(label, content) {
+    const item = make('div', null, 'odk-command'),
+      row = make('div', null, 'odk-code');
+    const code = make('code', content);
+    const copy = button(
+      say('Copy', '复制'),
+      async () => {
+        try {
+          await navigator.clipboard.writeText(content);
+          copy.textContent = say('Copied', '已复制');
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+          copy.textContent = say('Selected', '已选中');
+        }
+        setTimeout(() => (copy.textContent = say('Copy', '复制')), 2200);
+      },
+      'odk-copy',
+    );
+    copy.setAttribute('aria-label', say('Copy ', '复制') + label);
+    row.append(code, copy);
+    item.append(make('b', label), row);
+    return item;
+  }
+  function showCommands() {
+    const codex = host === 'codex',
+      target = by('odk-steps');
+    const first = (codex ? 'codex' : 'claude') + ' plugin marketplace add ' + github + '.git';
+    const second = (codex ? 'codex plugin add ' : 'claude plugin install ') + packageKey;
+    const example =
+      (codex ? '$' : '/') + name + ':' + skill + ' ' + (cn() ? product.zh : product.en);
+    target.replaceChildren(
+      command(say('1   Add the project marketplace', '1   添加项目市场'), first),
+      command(say('2   Install this plugin', '2   安装插件'), second),
+      command(say('3   Open a new chat and try', '3   打开新会话试用'), example),
+    );
+    const extra = make('details');
+    extra.append(
+      make('summary', say('Check or remove the plugin', '验证或卸载插件')),
+      command(
+        say('Verify', '检查'),
+        codex
+          ? 'codex plugin list --marketplace odk-' + name
+          : 'claude plugin details ' + packageKey,
+      ),
+      command(
+        say('Remove', '卸载'),
+        (codex ? 'codex plugin remove ' : 'claude plugin uninstall ') + packageKey,
+      ),
+    );
+    target.append(extra);
+    for (const b of guide.querySelectorAll('[data-host]'))
+      b.setAttribute('aria-pressed', b.dataset.host === host);
+  }
+  function install(mode = 'codex') {
+    host = mode === 'claude' ? 'claude' : 'codex';
+    const mark = by('odk-install').closest('header').querySelector('.odk-icon').cloneNode(true);
+    const label = make('div', null, 'odk-name');
+    label.append(mark, make('strong', title), make('span', 'v' + version));
+    const intro = make(
+      'p',
+      say(
+        'Choose your client. Run the first two commands in a terminal with Node.js 20+ and Git.',
+        '选择客户端，在装有 Node.js 20+ 和 Git 的终端中依次运行前两条命令。',
+      ),
+    );
+    const selector = make('div', null, 'odk-hosts');
+    for (const [id, title] of [
+      ['codex', 'Codex'],
+      ['claude', 'Claude Code'],
+    ]) {
+      const b = button(title, () => {
+        host = id;
+        showCommands();
+      });
+      b.dataset.host = id;
+      selector.append(b);
+    }
+    const body = make('div');
+    body.id = 'odk-steps';
+    const note = make(
+      'p',
+      say(
+        'Independent GitHub marketplace. The host can start a local, read-only MCP process. No automatic hooks. Review the source before installing.',
+        '独立 GitHub 插件市场。客户端可启动本机只读 MCP 服务，不会安装自动钩子。安装前请核对源码。',
+      ),
+      'odk-note',
+    );
+    const links = make('div', null, 'odk-links');
+    links.append(
+      link('GitHub', github),
+      link(
+        say('Offline plugin ZIP', '离线插件包'),
+        github + '/releases/download/v' + version + '/' + name + '-plugin-' + version + '.zip',
+      ),
+      link(say('Privacy', '隐私说明'), github + '/blob/main/PRIVACY.md'),
+    );
+    guide.replaceChildren(
+      heading(guide, say('Install plugin', '安装插件')),
+      label,
+      intro,
+      selector,
+      body,
+      note,
+      links,
+    );
+    showCommands();
+    guide.showModal();
+    guide.scrollTop = 0;
+    guide.querySelector('[data-host="' + host + '"]').focus({ preventScroll: true });
+  }
+  by('odk-install').onclick = () => install();
+  let index = 0;
+  function menu() {
+    if (document.querySelector('dialog[open]')) return;
+    const input = make('input');
+    input.type = 'search';
+    input.id = 'odk-search';
+    input.placeholder = say('Search commands…', '搜索操作…');
+    input.setAttribute('aria-label', input.placeholder);
+    const list = make('div', null, 'odk-list');
+    const choices = [
+      ...product.actions
+        .filter(([id]) => {
+          const b = by(id);
+          return b && !b.disabled && b.getClientRects().length;
+        })
+        .map(([id, en, zh]) => [say(en, zh), () => by(id).click()]),
+      [say('Install in Codex', '安装到 Codex'), () => install('codex')],
+      [say('Install in Claude Code', '安装到 Claude Code'), () => install('claude')],
+      [say('Toggle light or dark mode', '切换深浅外观'), toggle],
+      [say('Switch to Chinese', '切换成英文'), () => by('lang').click()],
+    ];
+    function choose(i) {
+      if (!list.children.length) return;
+      index = (i + list.children.length) % list.children.length;
+      [...list.children].forEach((b, k) => b.classList.toggle('odk-selected', k === index));
+      list.children[index].scrollIntoView({ block: 'nearest' });
+    }
+    function refresh() {
+      list.replaceChildren();
+      for (const [label, fn] of choices.filter(([label]) =>
+        label.toLowerCase().includes(input.value.toLowerCase().trim()),
+      )) {
+        const b = button(label, () => {
+          palette.close();
+          fn();
+        });
+        b.append(make('span', '↵'));
+        list.append(b);
+      }
+      choose(0);
+    }
+    input.oninput = refresh;
+    input.onkeydown = (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        choose(index + (e.key === 'ArrowDown' ? 1 : -1));
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        list.children[index]?.click();
+      }
+    };
+    palette.replaceChildren(heading(palette, say('Quick actions', '快捷操作')), input, list);
+    palette.showModal();
+    refresh();
+    input.focus();
+  }
+  by('odk-find').onclick = menu;
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !event.altKey) {
+      event.preventDefault();
+      if (palette.open) palette.close();
+      else menu();
+    }
+  });
+  if (['claude', 'codex'].includes(query.get('install'))) install(query.get('install'));
+})();
+</script></body>
+</html>

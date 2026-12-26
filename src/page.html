@@ -60,6 +60,19 @@
           </div>
         </div>
         <div id="projection"></div>
+        <div id="sampleTrack" class="activity" hidden>
+          <label for="historyPos" data-zh="查看历史采样">Inspect readings</label>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            id="historyPos"
+            step="1"
+            aria-label="Historical sample position"
+          />
+          <output id="historyValue" for="historyPos"></output>
+          <button id="latestReading" data-zh="最新">Latest</button>
+        </div>
         <div id="diagnose"></div>
       </section>
       <section>

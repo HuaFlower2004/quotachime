@@ -4,7 +4,40 @@
 
 **[Live demo](https://huaflower2004.github.io/quotachime/)** · [Download](https://github.com/HuaFlower2004/quotachime/releases/latest) · [简体中文](README.zh-CN.md) · [Standalone demo](docs/index.html) · [Codex input](examples/codex-response.json) · [Claude input](examples/claude-status.json)
 
+**[Install for Codex](https://huaflower2004.github.io/quotachime/?lang=en&install=codex)** · **[Install for Claude Code](https://huaflower2004.github.io/quotachime/?lang=en&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/quotachime/releases/download/v0.3.0/quotachime-plugin-0.3.0.zip) · [Privacy](PRIVACY.md)
+
 ![Synthetic five-hour and weekly usage in QuotaChime](docs/tour.gif)
+
+### Use with a coding assistant
+
+This repository is an independent marketplace for one plugin. Use a plugin-enabled client with Git and Node.js 20+ on PATH. Review the source, then run only the two commands for your client. The host may start the bundled read-only MCP process. No extra npm install is needed.
+
+#### Codex CLI
+
+```sh
+codex plugin marketplace add https://github.com/HuaFlower2004/quotachime.git
+codex plugin add quotachime@odk-quotachime
+```
+
+#### Claude Code
+
+```sh
+claude plugin marketplace add https://github.com/HuaFlower2004/quotachime.git
+claude plugin install quotachime@odk-quotachime
+```
+
+Start a new chat and try the matching command.
+
+```text
+Codex   $quotachime:quota-status Show my last observed quota windows and point out stale readings.
+Claude  /quotachime:quota-status Show my last observed quota windows and point out stale readings.
+```
+
+Monitor a saved usage sample or check the synthetic dual-window walkthrough. The plugin never starts a poller in the background. Use the local watcher for live alerts. Available tools include `quota_example` · `quota_status`.
+
+[Setup, offline install and removal](PLUGIN.md) · [Release notes](CHANGELOG.md)
+
+Press `Ctrl+K` or `⌘K` for quick actions. Review a specific observation on the history slider and return to the latest sample with one click. Light and dark themes are available. The host may send tool arguments and replies to its service. Remove sensitive data first.
 
 ## Plan the rest of a session
 

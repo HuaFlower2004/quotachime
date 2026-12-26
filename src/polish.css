@@ -1,0 +1,380 @@
+/* Dark graphite monitoring board with instrument dials. */
+body.odk-ui {
+  --bg: #0d1119;
+  --card: #151c26;
+  --border: #293342;
+  --accent: #72ebd1;
+  --focus-ui: #8af2de;
+  --pale: #edf5ff;
+  --dim: #aab8ca;
+  --mono: 'Cascadia Mono', Consolas, Menlo, monospace;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 76% 50% at 19% -12%, #1d353a66, transparent), var(--bg);
+}
+.odk-ui[data-theme='day'] {
+  --bg: #f3f7f8;
+  --card: #fff;
+  --border: #d4e1e4;
+  --pale: #16303a;
+  --dim: #506371;
+  --accent: #076959;
+  --focus-ui: #006c5a;
+  background: var(--bg);
+}
+.odk-ui :is(nav, main) {
+  width: min(1180px, 93%);
+}
+.odk-ui header {
+  background: color-mix(in srgb, var(--bg) 93%, var(--accent));
+  border-color: var(--border);
+}
+.odk-ui nav {
+  height: 71px;
+}
+.odk-ui .tag {
+  background: #352c20;
+  border-radius: 7px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  padding: 4px 9px;
+  color: #ffcf90;
+}
+.odk-ui .tag.online {
+  background: #14352f;
+  color: #93f1da;
+}
+.odk-ui[data-theme='day'] .tag {
+  background: #fff1db;
+  color: #824600;
+  border-color: #ecd7ac;
+}
+.odk-ui[data-theme='day'] .tag.online {
+  background: #daf5e9;
+  color: #0e6954;
+  border-color: #c7e3d7;
+}
+.odk-ui :is(button, select, input) {
+  background: var(--soft-ui);
+  border-color: var(--border);
+  color: var(--pale);
+}
+.odk-ui button:hover,
+.odk-ui select:hover {
+  background: var(--hover-ui);
+}
+.odk-ui button.primary {
+  background: var(--accent);
+  color: #082b29;
+  border-color: transparent;
+}
+.odk-ui[data-theme='day'] button.primary {
+  color: white;
+}
+.odk-ui button.primary:hover {
+  filter: brightness(1.05);
+}
+.odk-ui :is(#connect, #test, #lang) {
+  color: var(--dim);
+  background: none;
+}
+.odk-ui :is(#connect, #test, #lang):hover {
+  color: var(--accent);
+}
+.odk-ui .headline {
+  margin: 31px 0 22px;
+}
+.odk-ui h1 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.35;
+  margin-bottom: 4px;
+  letter-spacing: -1.35px;
+}
+.odk-ui #providers {
+  gap: 22px;
+}
+.odk-ui :is(article, section) {
+  position: relative;
+  border-radius: 18px;
+  box-shadow: 0 7px 18px #00000006;
+}
+.odk-ui article {
+  --tone: #77e7ca;
+  --shade: #1e3e3b;
+  padding: 22px 27px;
+  background:
+    radial-gradient(
+      110% 115% at -12% -45%,
+      color-mix(in srgb, var(--tone) 15%, transparent),
+      transparent
+    ),
+    var(--card);
+}
+.odk-ui article.claude {
+  --tone: #ffb584;
+  --shade: #49312b;
+}
+.odk-ui[data-theme='day'] article {
+  --tone: #007660;
+  --shade: #dcf4ed;
+}
+.odk-ui[data-theme='day'] article.claude {
+  --tone: #af481d;
+  --shade: #ffecdf;
+}
+.odk-ui .badge {
+  font-size: 20px;
+  border-radius: 12px;
+}
+.odk-ui .status {
+  font-size: 12px;
+  font-weight: 550;
+}
+.odk-ui .status:before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  vertical-align: 1px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.odk-ui .stats {
+  justify-content: space-around;
+  gap: 35px;
+  margin: 18px 0 21px;
+}
+.odk-ui .dial {
+  max-width: 188px;
+  width: 39%;
+}
+.odk-ui .dial strong {
+  font-weight: 620;
+  font-size: clamp(29px, 3vw, 45px);
+  letter-spacing: -1.7px;
+}
+.odk-ui .dial:before,
+.odk-ui .dial:after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: 50%;
+  pointer-events: none;
+}
+.odk-ui .dial:after {
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--tone) 72%, transparent) 0deg 1.4deg,
+    transparent 1.4deg 6deg
+  );
+  mask: radial-gradient(circle, #0000 67%, black 68% 70%, transparent 71%);
+}
+.odk-ui .dial:before {
+  inset: 20px;
+  background: radial-gradient(
+    circle at center,
+    transparent 48%,
+    color-mix(in srgb, var(--tone) 7%, transparent)
+  );
+  border: 1px solid color-mix(in srgb, var(--tone) 15%, transparent);
+}
+.odk-ui .dial svg circle:first-child {
+  stroke: var(--border);
+}
+.odk-ui .dial svg circle + circle {
+  filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--tone) 22%, transparent));
+}
+.odk-ui .right {
+  max-width: 265px;
+}
+.odk-ui .clock {
+  font: 560 clamp(26px, 2.6vw, 36px) / 1.15 var(--mono);
+  letter-spacing: -0.4px;
+}
+.odk-ui .spark {
+  height: 54px;
+  margin-top: 15px;
+}
+.odk-ui .spark path {
+  stroke: var(--border);
+}
+.odk-ui .weekly b {
+  font-size: 17px;
+}
+.odk-ui .bar {
+  background: var(--border);
+  height: 7px;
+}
+.odk-ui .bar i {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(5% - 1px), var(--card) calc(5% - 1px) 5%),
+    var(--tone);
+}
+.odk-ui .week {
+  padding-top: 15px;
+}
+.odk-ui .pace .title {
+  padding-top: 16px;
+}
+.odk-ui .pace .metrics {
+  padding: 14px 0 20px;
+}
+.odk-ui .pace .metrics > div {
+  font-size: 13px;
+  border-left: 1px solid var(--border);
+  padding-left: 22px;
+}
+.odk-ui .pace .metrics > div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+.odk-ui .pace .metrics strong {
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.5px;
+}
+.odk-ui #projection p {
+  font-size: 13px;
+}
+.odk-ui #projection .risk {
+  border: 1px solid #755032;
+  color: #ffca93;
+  background: #30261d;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.odk-ui[data-theme='day'] #projection .risk {
+  border-color: #efd9be;
+  color: #86400f;
+  background: #fff4e6;
+}
+.odk-ui[data-theme='day'] :is(.status.stale, .status.elapsed, #problem, #storage) {
+  color: #98400f;
+}
+.odk-ui[data-theme='day'] dialog:not(.odk-dialog) {
+  background: #fff;
+  border-color: var(--border);
+}
+.odk-ui[data-theme='day'] dialog p {
+  color: var(--dim);
+}
+.odk-ui #diagnose {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.odk-ui .event small {
+  border-radius: 12px;
+  padding: 2px 9px;
+  background: var(--soft-ui);
+}
+.odk-ui .event:hover {
+  background: var(--soft-ui);
+}
+.odk-ui #settings svg {
+  color: var(--accent);
+}
+.odk-ui .activity {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 13px;
+  border-top: 1px solid var(--border);
+  padding: 14px 0 0;
+  flex-wrap: wrap;
+}
+.odk-ui .activity label {
+  font-weight: 500;
+  margin: 0;
+  font-size: 13px;
+}
+.odk-ui .activity input {
+  accent-color: var(--accent);
+  min-width: 100px;
+  flex: 1;
+}
+.odk-ui .activity output {
+  font: 13px var(--mono);
+  color: var(--pale);
+}
+.odk-ui .activity button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .odk-ui article {
+    padding: 19px;
+  }
+  .odk-ui .stats {
+    gap: 19px;
+  }
+  .odk-ui .dial strong {
+    font-size: 26px;
+  }
+  .odk-ui .clock {
+    font-size: 25px;
+  }
+}
+@media (max-width: 760px) {
+  .odk-ui .tag {
+    display: none;
+  }
+  .odk-ui .stats {
+    gap: 21px;
+  }
+  .odk-ui .pace .metrics > div {
+    padding-left: 12px;
+  }
+  .odk-ui .pace .metrics strong {
+    font-size: 17px;
+  }
+  .odk-ui .status {
+    font-size: 11px;
+  }
+}
+@media (max-width: 500px) {
+  .odk-ui .pace .metrics > div:nth-child(odd) {
+    border: 0;
+    padding: 0;
+  }
+  .odk-ui .stats {
+    gap: 13px;
+  }
+  .odk-ui .dial {
+    width: 42%;
+  }
+  .odk-ui .clock {
+    font-size: 22px;
+  }
+  .odk-ui .dial strong {
+    font-size: 25px;
+  }
+  .odk-ui article {
+    padding: 16px;
+  }
+  .odk-ui .dial small {
+    font-size: 11px;
+  }
+  .odk-ui .dial:before {
+    inset: 14px;
+  }
+  .odk-ui .status {
+    max-width: 42%;
+    text-align: right;
+  }
+  .odk-ui .provider h2 {
+    font-size: 17px;
+  }
+  .odk-ui .pace .actions {
+    width: 100%;
+  }
+  .odk-ui #focus {
+    min-width: 0;
+    flex: 1;
+  }
+  .odk-ui .activity output {
+    flex-basis: 100%;
+  }
+}
+.odk-ui .activity {
+  margin: 0 24px 15px;
+}

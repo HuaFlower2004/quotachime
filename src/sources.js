@@ -153,7 +153,7 @@ export async function readCodex({ command = findTool('codex'), timeout = 20000 }
       id: 1,
       method: 'initialize',
       params: {
-        clientInfo: { name: 'quotachime', title: 'QuotaChime', version: '0.2.0' },
+        clientInfo: { name: 'quotachime', title: 'QuotaChime', version: '0.3.0' },
         capabilities: null,
       },
     });

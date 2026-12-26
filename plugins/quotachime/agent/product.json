@@ -1,0 +1,43 @@
+{
+  "title": "QuotaChime",
+  "short": "Check coding assistant quota and reset windows",
+  "skill": "quota-status",
+  "color": "#058571",
+  "en": "Show my last observed quota windows and point out stale readings.",
+  "zh": "检查我的 Codex 和 Claude Code 剩余额度与重置时间。",
+  "shot": "overview.png",
+  "runtime": [
+    "core.js",
+    "notify.js",
+    "sources.js",
+    "storage.js",
+    "watch.js"
+  ],
+  "actions": [
+    [
+      "settings",
+      "Configure alerts",
+      "设置提醒"
+    ],
+    [
+      "refresh",
+      "Refresh or connect",
+      "刷新或接入"
+    ],
+    [
+      "test",
+      "Test alert",
+      "测试提醒"
+    ],
+    [
+      "exportHistory",
+      "Export usage CSV",
+      "导出额度 CSV"
+    ],
+    [
+      "snooze",
+      "Mute or unmute alerts",
+      "切换静音"
+    ]
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "quotachime",
+  "version": "0.3.0",
+  "description": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history.",
+  "author": {
+    "name": "HuaFlower2004",
+    "url": "https://github.com/HuaFlower2004"
+  },
+  "homepage": "https://huaflower2004.github.io/quotachime/",
+  "repository": "https://github.com/HuaFlower2004/quotachime",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "claude-code",
+    "usage",
+    "quota",
+    "notifications",
+    "statusline"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "QuotaChime",
+    "shortDescription": "Check coding assistant quota and reset windows",
+    "longDescription": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history.",
+    "developerName": "HuaFlower2004",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://huaflower2004.github.io/quotachime/",
+    "privacyPolicyURL": "https://github.com/HuaFlower2004/quotachime/blob/main/PRIVACY.md",
+    "defaultPrompt": [
+      "Show my last observed quota windows and point out stale readings.",
+      "检查我的 Codex 和 Claude Code 剩余额度与重置时间。"
+    ],
+    "brandColor": "#058571",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "screenshots": [
+      "./docs/overview.png"
+    ]
+  }
+}

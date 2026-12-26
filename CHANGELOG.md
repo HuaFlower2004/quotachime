@@ -1,5 +1,15 @@
 # QuotaChime release notes
 
+## 0.3.0
+
+Install the plugin from this repository in Codex or Claude Code. The package includes a dedicated skill, 2 read-only local MCP tools and a CLI fallback. [Installation guide](PLUGIN.md)
+
+Review a specific observation on the history slider and return to the latest sample with one click. Switch color schemes, search commands with Ctrl+K or ⌘K, and copy the installation steps from the interface.
+
+### 中文更新
+
+新增双客户端独立插件市场、只读 MCP 工具、安装面板、深浅主题和快捷操作。新增历史采样滑杆，能回看额度读数并返回最新采样。
+
 ## 0.2.0
 
 Track supported Codex and Claude Code windows. Set an optional low-runway warning, keep separate profiles and export local history. The online demo uses synthetic data.

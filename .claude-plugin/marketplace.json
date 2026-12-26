@@ -1,0 +1,17 @@
+{
+  "name": "odk-quotachime",
+  "owner": {
+    "name": "HuaFlower2004"
+  },
+  "metadata": {
+    "description": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history."
+  },
+  "plugins": [
+    {
+      "name": "quotachime",
+      "source": "./plugins/quotachime",
+      "description": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history.",
+      "category": "development"
+    }
+  ]
+}

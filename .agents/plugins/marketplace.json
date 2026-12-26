@@ -1,0 +1,20 @@
+{
+  "name": "odk-quotachime",
+  "interface": {
+    "displayName": "QuotaChime · OpenDevKit"
+  },
+  "plugins": [
+    {
+      "name": "quotachime",
+      "source": {
+        "source": "local",
+        "path": "./plugins/quotachime"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
