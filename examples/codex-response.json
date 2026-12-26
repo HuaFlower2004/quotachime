@@ -1,0 +1,15 @@
+{
+  "rateLimits": {
+    "limitId": "codex",
+    "primary": {
+      "windowDurationMins": 300,
+      "usedPercent": 82,
+      "resetsAt": 1900000000
+    },
+    "secondary": {
+      "windowDurationMins": 10080,
+      "usedPercent": 51,
+      "resetsAt": 1900500000
+    }
+  }
+}

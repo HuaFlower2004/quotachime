@@ -1,0 +1,23 @@
+# QuotaChime release notes
+
+## 0.2.0
+
+Track supported Codex and Claude Code windows. Set an optional low-runway warning, keep separate profiles and export local history. The online demo uses synthetic data.
+
+Clock and provider races at reset boundaries are deduplicated. The watcher takes a per-profile writer lock, maintains a recovery snapshot and retries undelivered alerts. A new doctor command reads persisted status without a network call. The dashboard uses a local origin check and versioned preference updates.
+
+### Start the local watcher
+
+```sh
+node cli.js --profile work watch --open
+```
+
+Only service-reported windows appear. A weekly-only account stays weekly. OS notifications can be suppressed. Keep usage history and relay files private. No background task starts when you visit the demo.
+
+The Node.js 20+ CLI and browser app have no runtime packages. Type declarations and an [executable TypeScript example](scripts/api-example.mts) cover the public surface. CI runs unit and integration tests on Windows and Linux and checks the generated page in headless Chrome.
+
+### 中文更新
+
+新增多配置隔离、消耗速度预测、提前预警、故障恢复、通知重试和历史 CSV。静态演示只使用模拟数据。
+
+[中文文档](README.zh-CN.md) · [English](README.md)

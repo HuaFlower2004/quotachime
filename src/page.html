@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <!-- local-server -->
+    <title>QuotaChime · usage windows</title>
+    <style>
+      /* css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <svg viewBox="0 0 34 34">
+            <path d="M29 19a13 13 0 1 1-1-8M16 8v9l6 4" />
+            <circle cx="29" cy="8" r="3" />
+          </svg>
+          QuotaChime
+        </div>
+        <span class="tag" id="connection"></span>
+        <div class="spacer"></div>
+        <button id="connect" data-zh="接入说明">Connect</button>
+        <button id="lang">中文</button>
+        <button id="settings" aria-label="Alert settings">
+          <svg viewBox="0 0 22 22">
+            <path d="M4 6h6m5 0h3M4 16h3m5 0h6" />
+            <circle cx="12" cy="6" r="2" />
+            <circle cx="9" cy="16" r="2" />
+          </svg>
+          <span data-zh="提醒设置">Alerts</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="headline">
+        <div>
+          <h1 data-zh="额度概览">Usage windows</h1>
+          <p id="subtitle"></p>
+        </div>
+        <div class="actions">
+          <button id="snooze"></button>
+          <button id="refresh" class="primary"></button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="storage" role="alert" hidden></div>
+      <div id="providers"></div>
+      <section class="pace">
+        <div class="title">
+          <h2 data-zh="消耗速度与预警">Burn rate & forecast</h2>
+          <div class="actions">
+            <select id="focus" aria-label="Usage window"></select>
+            <button id="exportHistory" data-zh="导出 CSV">Export CSV</button>
+          </div>
+        </div>
+        <div id="projection"></div>
+        <div id="diagnose"></div>
+      </section>
+      <section>
+        <div class="title">
+          <h2 data-zh="提醒记录">Alert history</h2>
+          <button id="test" data-zh="测试提醒">Test alert</button>
+        </div>
+        <div id="events"></div>
+      </section>
+      <footer id="foot"></footer>
+    </main>
+    <dialog id="prefs">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 data-zh="提醒设置">Alert settings</h2>
+      <label for="levels" data-zh="已用额度阈值（百分比，逗号分隔）">
+        Notify at these percentages used
+      </label>
+      <input id="levels" type="text" placeholder="70, 85, 95, 100" />
+      <label class="box">
+        <input type="checkbox" id="desktop" />
+        <span data-zh="启用系统桌面通知">Desktop notifications</span>
+      </label>
+      <label class="box">
+        <input type="checkbox" id="resets" />
+        <span data-zh="到达预计重置时间时提醒">Notify at scheduled reset time</span>
+      </label>
+      <label class="box">
+        <input type="checkbox" id="predict" />
+        <span data-zh="按近期消耗速度提前预警（分钟）">
+          Warn before estimated exhaustion (minutes)
+        </span>
+        <input
+          type="number"
+          id="lead"
+          aria-label="Prediction lead in minutes"
+          min="1"
+          max="240"
+          value="30"
+        />
+      </label>
+      <label class="box">
+        <input type="checkbox" id="quiet" />
+        <span data-zh="设置免打扰时段（本地时间）">Quiet hours in local time</span>
+      </label>
+      <div id="hours">
+        <select id="from" aria-label="From"></select>
+        →
+        <select id="to" aria-label="To"></select>
+      </div>
+      <p data-zh="同一周期内只提醒一次已越过的最高阈值。免打扰时事件仍会记录。">
+        Only the highest newly crossed threshold fires per window. Muted events stay in the log.
+      </p>
+      <div id="problem" role="alert"></div>
+      <button class="primary" id="save" data-zh="保存设置">Save alerts</button>
+    </dialog>
+    <dialog id="help">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 data-zh="接入实时数据">Connect live data</h2>
+      <p
+        data-zh="在项目目录使用 Node.js 20+ 运行下列命令。Windows 也可双击 Start-Windows.cmd。保持该进程运行，关闭网页仍可提醒。"
+      >
+        Run from the project with Node.js 20+. On Windows, double-click Start-Windows.cmd. Leave the
+        watcher running for alerts, even with the browser closed.
+      </p>
+      <pre>node cli.js watch --open</pre>
+      <h3>Codex</h3>
+      <p
+        data-zh="通过本机已登录的 Codex CLI 查询官方额度接口，不启动模型对话。仅显示服务端返回的窗口。"
+      >
+        Uses your signed-in Codex CLI to read account limits without a model turn. Only
+        server-reported windows appear.
+      </p>
+      <h3>Claude Code</h3>
+      <p
+        data-zh="另开终端运行下面的命令，或双击 Claude-Session.cmd。仅本次会话使用额度状态栏，不修改全局配置。需要订阅支持并完成首次 API 响应。"
+      >
+        In a second terminal run the command below or launch Claude-Session.cmd. This session uses
+        the quota status line. Global settings stay intact. A supported plan and the first API
+        response are required.
+      </p>
+      <pre>node cli.js claude</pre>
+      <p data-zh="本地仪表板默认地址为 http://127.0.0.1:47327/。下载的静态网页只演示虚构数据。">
+        The local dashboard defaults to http://127.0.0.1:47327/. The standalone HTML shows synthetic
+        data only.
+      </p>
+    </dialog>
+    <script type="module">
+      /* js */
+    </script>
+  </body>
+</html>
