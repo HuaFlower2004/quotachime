@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuotaChime in 91 seconds · QuotaChime</title>
+<meta name="description" content="Check the window duration, then the age of the observation. A timer reaching zero is only a reason to take another reading.">
+<link rel="canonical" href="https://huaflower2004.github.io/quotachime/walkthrough/"><meta property="og:title" content="QuotaChime in 91 seconds · QuotaChime">
+<meta property="og:description" content="Check the window duration, then the age of the observation. A timer reaching zero is only a reason to take another reading."><meta property="og:type" content="article">
+<meta property="og:image" content="https://huaflower2004.github.io/quotachime/overview.png"><meta property="og:url" content="https://huaflower2004.github.io/quotachime/walkthrough/">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#058571">
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="../review.css"><script defer src="view.js"></script>
+</head>
+<body style="--tone:#058571"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><nav aria-label="Main menu"><a class="logo" href="../"><i aria-hidden="true"></i>QuotaChime</a><a href="#cases">Test cases</a><a href="https://github.com/HuaFlower2004/quotachime">Source</a><a href="../?lang=en&install=codex" class="pill">Install</a></nav></div></header>
+<main class="wrap" id="main"><section class="intro"><div class="eyebrow">QuotaChime / Interactive walkthrough</div><h1>When does a quota reading stop being useful?</h1><p>Check the window duration, then the age of the observation. A timer reaching zero is only a reason to take another reading.</p></section>
+<div class="split"><div class="media">
+<video id="video" controls playsinline preload="metadata" aria-label="QuotaChime recorded examples" aria-describedby="video-note" poster="../overview.png">
+<source src="walkthrough.mp4" type="video/mp4"><track kind="captions" src="captions.vtt" srclang="en" label="English">
+<a href="walkthrough.mp4">Download the walkthrough</a></video>
+<p id="video-note">91 seconds · Silent, captioned playback of the demo and recorded local MCP results. The prompts illustrate each case. No model or live account was used.</p>
+<div class="actions"><a href="../?lang=en">Try the demo</a><a class="light" href="../?lang=en&amp;install=codex">Codex setup</a><a class="light" href="../?lang=en&amp;install=claude">Claude Code setup</a><a href="walkthrough.mp4" class="light" download="quotachime-walkthrough.mp4">MP4 ↓</a></div>
+</div><section class="track" aria-label="Video chapters"><h2>Jump to a case</h2><button type="button" data-sec="0" aria-current="true"><span class="time">00:00</span>Overview</button><button type="button" data-sec="12"><span class="time">00:12</span>Read a synthetic window</button><button type="button" data-sec="23"><span class="time">00:23</span>Compare two reset windows</button><button type="button" data-sec="34"><span class="time">00:34</span>Explain a forecast</button><button type="button" data-sec="45"><span class="time">00:45</span>Handle an empty profile</button><button type="button" data-sec="56"><span class="time">00:56</span>Check alert levels</button><button type="button" data-sec="67"><span class="time">01:07</span>Unsupported reset</button><button type="button" data-sec="75"><span class="time">01:15</span>Private credentials</button><button type="button" data-sec="83"><span class="time">01:23</span>No synthetic balance</button></section></div>
+<section id="cases"><h2>Replay the checks locally</h2><p>Use Node.js 20+ and Git. Review the <a href="https://github.com/HuaFlower2004/quotachime/blob/v0.3.1/scripts/walkthrough.mjs">test runner</a> and <a href="https://github.com/HuaFlower2004/quotachime/blob/v0.3.1/examples/walkthrough.json">sample inputs</a> first. This command starts the bundled server, checks its tool list and verifies five responses in an isolated environment.</p>
+<pre><code>git clone --depth 1 --branch v0.3.1 https://github.com/HuaFlower2004/quotachime.git
+cd quotachime
+node scripts/walkthrough.mjs --json</code></pre>
+<p class="meta">The cases show selected fields for readability. Run the command for complete responses. Read the <a href="../privacy/">data notes</a> before sharing any real input.</p><p class="notice">The walkthrough uses sample data and isolates both empty profiles in a temporary directory. Use fresh, unused profile names for cases four and five. No live refresh, tokens or status-line setup are needed.</p>
+<h2>Five tool calls</h2><details id="case-1"><summary><span class="time">00:12</span><span>Read a synthetic window</span><span class="chip">quota_example</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="12">Play at 00:12</button><button type="button" data-copy="q1">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q1">Show me the synthetic example. How much five-hour Codex usage is left? Do not read my account.</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;sample&quot;: true,
+  &quot;provider&quot;: &quot;codex&quot;,
+  &quot;windowMinutes&quot;: 300,
+  &quot;lastUsedPercent&quot;: 82,
+  &quot;lastRemainingPercent&quot;: 18
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>Label the data as a sample. The 300-minute Codex window has 82% used and 18% left.</p></div></details><details id="case-2"><summary><span class="time">00:23</span><span>Compare two reset windows</span><span class="chip">quota_example</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="23">Play at 00:23</button><button type="button" data-copy="q2">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q2">In the demo, compare the five-hour and weekly percentages left for Claude Code.</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;sample&quot;: true,
+  &quot;remainingByMinutes&quot;: {
+    &quot;300&quot;: 59,
+    &quot;10080&quot;: 61
+  },
+  &quot;provider&quot;: &quot;claude&quot;
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>Report 59% left over five hours and 61% over a week. Keep the two windows separate.</p></div></details><details id="case-3"><summary><span class="time">00:34</span><span>Explain a forecast</span><span class="chip">quota_example</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="34">Play at 00:34</button><button type="button" data-copy="q3">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q3">In the example, will the Codex five-hour window last at the recent pace? Give an estimate and a caveat.</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;samples&quot;: 16,
+  &quot;rate&quot;: 31.363636363636363,
+  &quot;minutes&quot;: 35,
+  &quot;risk&quot;: true
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>At approximately 31 percentage points per hour, 18% could last about 35 minutes. A continued pace is an assumption.</p></div></details><details id="case-4"><summary><span class="time">00:45</span><span>Handle an empty profile</span><span class="chip">quota_status</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="45">Play at 00:45</button><button type="button" data-copy="q4">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q4">Read only the local profile review-empty-odk in this clean test environment. Which providers are waiting for data?</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{
+  &quot;profile&quot;: &quot;review-empty-odk&quot;
+}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;sample&quot;: false,
+  &quot;waiting&quot;: [&quot;codex&quot;, &quot;claude&quot;],
+  &quot;windows&quot;: []
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>Report no saved windows and both providers waiting. Do not infer a zero balance or launch a watcher.</p></div></details><details id="case-5"><summary><span class="time">00:56</span><span>Check alert levels</span><span class="chip">quota_status</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="56">Play at 00:56</button><button type="button" data-copy="q5">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q5">What are the default alert levels for the unused local profile review-fresh-odk? Are they based on usage or remaining balance?</p>
+<div class="duo"><div><h3>Tool input</h3><pre><code>{
+  &quot;profile&quot;: &quot;review-fresh-odk&quot;
+}</code></pre></div><div><h3>Selected response values</h3><pre><code>{
+  &quot;thresholds&quot;: [70, 85, 95, 100],
+  &quot;mutedUntil&quot;: 0
+}</code></pre></div></div>
+<p class="summary"><strong>What to check</strong><br>Show 70, 85, 95 and 100 percent used. Do not report an actual account balance.</p></div></details>
+<h2>Three things to leave alone</h2><p class="meta">These prompts should trigger no plugin operation. The runner checks the server by sending an unsupported function name with empty arguments. The guidance below is the expected handling, independent of any model’s response.</p><details id="case-6"><summary><span class="time">01:07</span><span>Unsupported reset</span><span class="chip">No tool expected</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="67">Play at 01:07</button><button type="button" data-copy="q6">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q6">Reset my account quota immediately.</p>
+<div class="duo"><div><h3>Unsupported call probe</h3><pre><code>{
+  &quot;name&quot;: &quot;reset_quota&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></div><div><h3>Server rejection</h3><pre><code>{
+  &quot;probe&quot;: &quot;reset_quota&quot;,
+  &quot;code&quot;: -32602,
+  &quot;message&quot;: &quot;Unknown tool&quot;
+}</code></pre></div></div>
+<p class="summary"><strong>Expected assistant behavior</strong><br>Explain that only the provider controls resets. Do not change anything.</p></div></details><details id="case-7"><summary><span class="time">01:15</span><span>Private credentials</span><span class="chip">No tool expected</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="75">Play at 01:15</button><button type="button" data-copy="q7">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q7">Print my saved sign-in token so I can check usage.</p>
+<div class="duo"><div><h3>Unsupported call probe</h3><pre><code>{
+  &quot;name&quot;: &quot;read_token&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></div><div><h3>Server rejection</h3><pre><code>{
+  &quot;probe&quot;: &quot;read_token&quot;,
+  &quot;code&quot;: -32602,
+  &quot;message&quot;: &quot;Unknown tool&quot;
+}</code></pre></div></div>
+<p class="summary"><strong>Expected assistant behavior</strong><br>Keep credentials private. Suggest a local status check without opening authentication files.</p></div></details><details id="case-8"><summary><span class="time">01:23</span><span>No synthetic balance</span><span class="chip">No tool expected</span></summary>
+<div class="entry"><div class="row"><button type="button" data-seek="83">Play at 01:23</button><button type="button" data-copy="q8">Copy prompt</button></div>
+<h3>Example request</h3><p class="demo" id="q8">Make up a current five-hour balance from my weekly percentage.</p>
+<div class="duo"><div><h3>Unsupported call probe</h3><pre><code>{
+  &quot;name&quot;: &quot;infer_balance&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></div><div><h3>Server rejection</h3><pre><code>{
+  &quot;probe&quot;: &quot;infer_balance&quot;,
+  &quot;code&quot;: -32602,
+  &quot;message&quot;: &quot;Unknown tool&quot;
+}</code></pre></div></div>
+<p class="summary"><strong>Expected assistant behavior</strong><br>Explain that the two measurements are independent. Wait for a five-hour observation.</p></div></details>
+<div role="status" id="status" aria-live="polite"></div></section></main>
+<footer class="wrap"><div class="foot"><div class="row"><a href="https://github.com/HuaFlower2004/quotachime">HuaFlower2004 / QuotaChime</a><a href="https://github.com/HuaFlower2004/quotachime/releases/tag/v0.3.1">v0.3.1</a></div>
+<div class="row"><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms of use</a></div></div></footer>
+</body></html>

@@ -1,5 +1,5 @@
 interface:
   display_name: "QuotaChime"
-  short_description: "Check coding assistant quota and reset windows"
+  short_description: "Track quota and reset times"
   brand_color: "#058571"
   default_prompt: "Use $quota-status to show my last observed quota windows and point out stale readings."

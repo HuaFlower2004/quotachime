@@ -4,7 +4,7 @@
 
 **[Live demo](https://huaflower2004.github.io/quotachime/)** · [Download](https://github.com/HuaFlower2004/quotachime/releases/latest) · [简体中文](README.zh-CN.md) · [Standalone demo](docs/index.html) · [Codex input](examples/codex-response.json) · [Claude input](examples/claude-status.json)
 
-**[Install for Codex](https://huaflower2004.github.io/quotachime/?lang=en&install=codex)** · **[Install for Claude Code](https://huaflower2004.github.io/quotachime/?lang=en&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/quotachime/releases/download/v0.3.0/quotachime-plugin-0.3.0.zip) · [Privacy](PRIVACY.md)
+**[Install for Codex](https://huaflower2004.github.io/quotachime/?lang=en&install=codex)** · **[Install for Claude Code](https://huaflower2004.github.io/quotachime/?lang=en&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/quotachime/releases/download/v0.3.1/quotachime-plugin-0.3.1.zip) · [Privacy](PRIVACY.md) · [Walkthrough and reproducible cases](https://huaflower2004.github.io/quotachime/walkthrough/)
 
 ![Synthetic five-hour and weekly usage in QuotaChime](docs/tour.gif)
 

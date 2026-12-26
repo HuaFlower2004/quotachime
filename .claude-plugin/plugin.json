@@ -1,6 +1,6 @@
 {
   "name": "quotachime",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history.",
   "author": {
     "name": "HuaFlower2004",
@@ -19,8 +19,8 @@
   ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://huaflower2004.github.io/quotachime/",
-  "supportUrl": "https://github.com/HuaFlower2004/quotachime/issues",
-  "privacyPolicyUrl": "https://github.com/HuaFlower2004/quotachime/blob/main/PRIVACY.md",
+  "supportUrl": "https://huaflower2004.github.io/quotachime/support/",
+  "privacyPolicyUrl": "https://huaflower2004.github.io/quotachime/privacy/",
   "mcpServers": {
     "quotachime-tools": {
       "command": "node",

@@ -4,7 +4,7 @@
 
 **[中文演示](https://huaflower2004.github.io/quotachime/?lang=zh)** · [下载](https://github.com/HuaFlower2004/quotachime/releases/latest) · [English](README.md) · [静态演示](docs/index.html?lang=zh) · [Codex 示例](examples/codex-response.json) · [Claude 示例](examples/claude-status.json)
 
-**[安装 Codex](https://huaflower2004.github.io/quotachime/?lang=zh&install=codex)** · **[安装 Claude Code](https://huaflower2004.github.io/quotachime/?lang=zh&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/quotachime/releases/download/v0.3.0/quotachime-plugin-0.3.0.zip) · [隐私](PRIVACY.md)
+**[安装 Codex](https://huaflower2004.github.io/quotachime/?lang=zh&install=codex)** · **[安装 Claude Code](https://huaflower2004.github.io/quotachime/?lang=zh&install=claude)** · [Plugin ZIP](https://github.com/HuaFlower2004/quotachime/releases/download/v0.3.1/quotachime-plugin-0.3.1.zip) · [隐私](PRIVACY.md) · [视频与可复现实例](https://huaflower2004.github.io/quotachime/walkthrough/)
 
 ![QuotaChime 虚构样例](docs/tour.gif)
 

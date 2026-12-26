@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "quotachime",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history.",
   "author": {
     "name": "HuaFlower2004",
@@ -22,15 +22,17 @@
     "com.openai": {
       "interface": {
         "displayName": "QuotaChime",
-        "shortDescription": "Check coding assistant quota and reset windows",
-        "longDescription": "Local 5-hour and weekly quota alerts for Codex and Claude Code. Desktop notifications, reset timers and usage history.",
+        "shortDescription": "Track quota and reset times",
+        "longDescription": "Read saved five-hour and weekly usage windows for Codex and Claude Code, spot old readings and compare the recent pace with the time left. The plugin can show synthetic data without signing in. Live notifications require the separate local watcher and a supported signed-in client. It only reports windows that the client supplies. A deadline alone cannot confirm a refill.",
         "developerName": "HuaFlower2004",
         "category": "Developer Tools",
         "capabilities": [
           "Read"
         ],
         "websiteURL": "https://huaflower2004.github.io/quotachime/",
-        "privacyPolicyURL": "https://github.com/HuaFlower2004/quotachime/blob/main/PRIVACY.md",
+        "privacyPolicyURL": "https://huaflower2004.github.io/quotachime/privacy/",
+        "supportURL": "https://huaflower2004.github.io/quotachime/support/",
+        "termsOfServiceURL": "https://huaflower2004.github.io/quotachime/terms/",
         "defaultPrompt": [
           "Show my last observed quota windows and point out stale readings.",
           "检查我的 Codex 和 Claude Code 剩余额度与重置时间。"

@@ -1,6 +1,6 @@
 {
   "title": "QuotaChime",
-  "short": "Check coding assistant quota and reset windows",
+  "short": "Track quota and reset times",
   "skill": "quota-status",
   "color": "#058571",
   "en": "Show my last observed quota windows and point out stale readings.",
@@ -39,5 +39,7 @@
       "Mute or unmute alerts",
       "切换静音"
     ]
-  ]
+  ],
+  "listing": "Read saved five-hour and weekly usage windows for Codex and Claude Code, spot old readings and compare the recent pace with the time left. The plugin can show synthetic data without signing in. Live notifications require the separate local watcher and a supported signed-in client. It only reports windows that the client supplies. A deadline alone cannot confirm a refill.",
+  "quickstart": "No account is needed for quota_example. Check that the response says sample. A real status query depends on a previously saved observation. Start the watcher separately if you need current usage or alerts."
 }

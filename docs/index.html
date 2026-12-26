@@ -2489,7 +2489,7 @@ setInterval(update, 2000);
     </script>
   <script type="module">// Only the selected color scheme is remembered. Install commands are text.
 (() => {
-  const product = {"name":"quotachime","version":"0.3.0","initial":"night","title":"QuotaChime","short":"Check coding assistant quota and reset windows","skill":"quota-status","color":"#058571","en":"Show my last observed quota windows and point out stale readings.","zh":"检查我的 Codex 和 Claude Code 剩余额度与重置时间。","shot":"overview.png","runtime":["core.js","notify.js","sources.js","storage.js","watch.js"],"actions":[["settings","Configure alerts","设置提醒"],["refresh","Refresh or connect","刷新或接入"],["test","Test alert","测试提醒"],["exportHistory","Export usage CSV","导出额度 CSV"],["snooze","Mute or unmute alerts","切换静音"]]};
+  const product = {"name":"quotachime","version":"0.3.1","initial":"night","title":"QuotaChime","short":"Track quota and reset times","skill":"quota-status","color":"#058571","en":"Show my last observed quota windows and point out stale readings.","zh":"检查我的 Codex 和 Claude Code 剩余额度与重置时间。","shot":"overview.png","runtime":["core.js","notify.js","sources.js","storage.js","watch.js"],"actions":[["settings","Configure alerts","设置提醒"],["refresh","Refresh or connect","刷新或接入"],["test","Test alert","测试提醒"],["exportHistory","Export usage CSV","导出额度 CSV"],["snooze","Mute or unmute alerts","切换静音"]],"listing":"Read saved five-hour and weekly usage windows for Codex and Claude Code, spot old readings and compare the recent pace with the time left. The plugin can show synthetic data without signing in. Live notifications require the separate local watcher and a supported signed-in client. It only reports windows that the client supplies. A deadline alone cannot confirm a refill.","quickstart":"No account is needed for quota_example. Check that the response says sample. A real status query depends on a previously saved observation. Start the watcher separately if you need current usage or alerts."};
   const { name, version, initial, title, skill } = product;
   const by = (id) => document.getElementById(id);
   const cn = () => document.documentElement.lang.startsWith('zh');
@@ -2688,7 +2688,11 @@ setInterval(update, 2000);
         say('Offline plugin ZIP', '离线插件包'),
         github + '/releases/download/v' + version + '/' + name + '-plugin-' + version + '.zip',
       ),
-      link(say('Privacy', '隐私说明'), github + '/blob/main/PRIVACY.md'),
+      link(
+        say('Video and cases', '视频与用例'),
+        'https://huaflower2004.github.io/' + name + '/walkthrough/',
+      ),
+      link(say('Privacy', '隐私说明'), 'https://huaflower2004.github.io/' + name + '/privacy/'),
     );
     guide.replaceChildren(
       heading(guide, say('Install plugin', '安装插件')),
